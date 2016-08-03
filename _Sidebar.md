@@ -1,5 +1,5 @@
 * [Home](https://github.com/subutai-io/pars/wiki)
-* Control register map
+* [Control register map](https://github.com/subutai-io/pars/wiki/Control-register-map)
 * Advanced DMA
 * AutoCMD23 functionality
 * Reference list
