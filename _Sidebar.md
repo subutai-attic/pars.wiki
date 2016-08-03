@@ -1,2 +1,3 @@
-sidebar1
-sidebar2
+* Control register map
+* ADMA state machine
+* AutoCMD23 functionality
