@@ -2,7 +2,6 @@ Pars Board
   1. Pars board design
   2. Element layouts
   3. [AXI Host Controller for eMMC](https://github.com/subutai-io/pars/wiki)
-    * [Home](https://github.com/subutai-io/pars/wiki)
     * [Control register map](https://github.com/subutai-io/pars/wiki/Control-register-map)
     * [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
     * [AutoCMD23 feature functionality](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature)
