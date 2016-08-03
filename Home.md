@@ -5,5 +5,3 @@ This document is to introduce information about controller functionality and fea
 
 ###List of content
 
-
-
