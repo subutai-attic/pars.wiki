@@ -1,7 +1,7 @@
 1. Pars Board
   1. Pars board design
   2. Element layouts
-  3. AXI Host Controller for Embedded Multi-Media Card
+  3. AXI Host Controller for eMMC
     * [Home](https://github.com/subutai-io/pars/wiki)
     * [Control register map](https://github.com/subutai-io/pars/wiki/Control-register-map)
     * [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
