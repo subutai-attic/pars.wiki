@@ -1,3 +1,3 @@
 * Control register map
-* ADMA state machine
+* Advanced DMA
 * AutoCMD23 functionality
