@@ -1,4 +1,4 @@
-1. Pars Board
+Pars Board
   1. Pars board design
   2. Element layouts
   3. [AXI Host Controller for eMMC](https://github.com/subutai-io/pars/wiki)
