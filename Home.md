@@ -1,6 +1,9 @@
 ##AXI Host Controller for Embedded Multi-Media Card
 
+###Scope
+This project is to develop open hardware SD/eMMC host controller.
+
 ###Introduction
-This wiki describes SD/eMMC host controller. The controller has two AXI ports to communicate with ARM processor
+The controller can be separated to control and user plane and has related two AXI ports for that. Each AXI port communicates with ARM processor (figure 1). _AXI4_ or as well known as _AXI4_full_ interface is mainly used for transferring data to/from memory card. Controller is a master in AXI4 interface and directly drives by DMA. _AXI4_Lite_ protocol cares control transactions to manage controller. Controller is slave in AXI4_Lite interface and PS side writes/reads data to control registers to manage controller.
 
 ![img_1](https://cloud.githubusercontent.com/assets/10692937/17367926/d20e1862-59b3-11e6-9ad5-a097cf89128a.png)
