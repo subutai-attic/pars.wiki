@@ -1,1 +1,1 @@
-Azamat Beksadaev
+eMMC Host Controller ver 3.0
