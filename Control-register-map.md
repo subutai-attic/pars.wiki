@@ -1,4 +1,4 @@
-Table below doesn't list all the control registers that are in SD specification. The controller hasn't registers related to not implemented features in current version, but these registers are reserved for future use.
+Table below doesn't list all the control registers that are in SD specification. The controller hasn't registers related to not implemented features in current version, but these registers are commented for future use.
 
 |Standard register name | offset| Width, [bits]| AXI_Slave RTL register name|
 ---|---|---|---|
