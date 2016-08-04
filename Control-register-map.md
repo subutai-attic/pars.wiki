@@ -17,6 +17,16 @@ The Host Driver needs to determine the base address of the register set by a Hos
 |Power control|0x29|8|slv_reg10|
 |Block gap control|0x2A|8|slv_reg10|
 |Wakeup control|0x2B|8|slv_reg10|
+|Clock control|0x2c|16|slv_reg11|
+|Timeout control|0x2e|8|slv_reg11|
+|Software reset|0x2f|8|slv_reg11|
+|Normal Interrupt status|0x30|16|slv_reg12|
+|Error Interrupt status|0x32|16|slv_reg12|
+|Normal Interrupt status enable|0x34|16|slv_reg13|
+|Error Interrupt status enable|0x36|16|slv_reg13|
+|Normal Interrupt signal enable|0x38|16|slv_reg14|
+|Error Interrupt signal enable|0x3A|16|slv_reg14|
+
 
 
 something somewhere
