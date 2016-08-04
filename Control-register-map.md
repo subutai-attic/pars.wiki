@@ -26,7 +26,9 @@ The Host Driver needs to determine the base address of the register set by a Hos
 |Error Interrupt status enable|0x36|16|slv_reg13|
 |Normal Interrupt signal enable|0x38|16|slv_reg14|
 |Error Interrupt signal enable|0x3A|16|slv_reg14|
-
+|Capabilities|0x40|32|There no slv_reg|
+|ADMA System Address|0x58|32|slv_reg22|
+|Host Control version|0xfe|16|There no slv_reg|
 
 
 something somewhere
