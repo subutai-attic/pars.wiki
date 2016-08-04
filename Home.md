@@ -1,7 +1,7 @@
 ##AXI Host Controller for Embedded Multi-Media Card
 
 ###Scope
-This project is to develop open hardware SD/eMMC host controller.
+This project is to develop open hardware SD/eMMC host controller. Speed up the data exchange with memory cards in a low power consumption technology. To create a basis for a flexible extension memory capacity, increasing read/write data rate, reliability and security by using technology like RAID.
 
 ###Introduction
 The controller can be separated to control and user plane. It has two AXI ports to communicate with ARM processor and one SD bus to connect with memory card (figure 1). _AXI4_ or as well known as _AXI4_full_ interface is mainly used for transferring data to/from memory card. Controller is a master in AXI4 interface and directly drives by [DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA). _AXI4_Lite_ protocol cares control transactions to manage controller. Controller is slave in AXI4_Lite interface and PS side writes/reads data to [control registers](https://github.com/subutai-io/pars/wiki/Control-register-map) to manage controller.
