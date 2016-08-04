@@ -1,6 +1,6 @@
 The Host Driver needs to determine the base address of the register set by a Host System specific method
 
-|Spec. register name | offset| Width, [bits]| AXI_Slave RTL register name|
+|Standard register name | offset| Width, [bits]| AXI_Slave RTL register name|
 ---|---|---|---|
 |Argument2 |0x00|32|slv_reg0|
 |Block size|0x04|16|slv_reg1|
@@ -29,6 +29,3 @@ The Host Driver needs to determine the base address of the register set by a Hos
 |Capabilities|0x40|32|There no slv_reg|
 |ADMA System Address|0x58|32|slv_reg22|
 |Host Control version|0xfe|16|There no slv_reg|
-
-
-something somewhere
