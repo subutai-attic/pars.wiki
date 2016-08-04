@@ -1,10 +1,10 @@
-The Host Driver needs to determine the base address of the register set by a Host System specific method
+Table below not lists all the control registers that there are in SD specification. Here there are no  register used by this controller. This is not 
 
 |Standard register name | offset| Width, [bits]| AXI_Slave RTL register name|
 ---|---|---|---|
 |Argument2 |0x00|32|slv_reg0|
 |Block size|0x04|16|slv_reg1|
-|BLock count|0x06|16|slv_reg1|
+|Block count|0x06|16|slv_reg1|
 |Argument1|0x08|32|slv_reg2|
 |Transfer mode|0x0c|16|slv_reg3|
 |Command|0x0e|16|slv_reg3|
