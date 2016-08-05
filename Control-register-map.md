@@ -54,4 +54,16 @@ This register is used with the Auto CMD23 to set a 32-bit block count value to t
 
 |`D15`| `D14` ----- `D12`|`D11` ----- `D00`|
 |-----|:-----------------------:|:------------------|
-| Rsvd|_Host SDMA buffer boundary, [RW]_|_Transfer block size, [RW]_|
+| *Rsvd*|*Host SDMA buffer boundary, [RW]*|*Transfer block size, [RW]*|
+*Host SDMA Buffer Boundary* bits-field is not used in current version controller since ADMA supported
+*Transfer Block Size.* This register specifies the block size of data transfers for CMD17, CMD18, CMD24, CMD25, and CMD53. Values ranging from 1 up to the maximum buffer size can be set.
+
+0800h|2048 Bytes
+---|---|
+...|...
+0200h|512 Bytes
+01FFh|511 Bytes
+...|...
+0002h|2 Bytes
+0001h|1 Bytes
+0000h|No data transfer
