@@ -26,7 +26,7 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Error Interrupt signal enable](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-signal-enable-register-offset-03ah)|0x3a|16|sd_emmc_controller_S00_AXI\ slv_reg14|
 |[Capabilities](https://github.com/subutai-io/pars/wiki/Control-register-map#capabilities-register-offset-040h)|0x40|32|There no slv_reg|
 |[ADMA System Address](https://github.com/subutai-io/pars/wiki/Control-register-map#adma-system-address-register-offset-058h)|0x58|32|sd_emmc_controller_S00_AXI\ slv_reg22|
-|[Host Control version]()|0xfe|16|There no slv_reg|
+|[Host Control version](https://github.com/subutai-io/pars/wiki/Control-register-map#host-controller-version-register-offset-0feh)|0xfe|16|There no slv_reg|
 
 ###Configuration register types
 Configuration register fields are assigned one of the attributes described below:
