@@ -69,4 +69,11 @@ This register is used with the [Auto CMD23](https://github.com/subutai-io/pars/w
 0000h|No data transfer
 
 > ####Block Count Register (Offset 006h), [RW]
+
 This register is enabled when Block Count Enable in the Transfer Mode register is set to 1 and is valid only for multiple block transfers. The Host Driver shall set this register to a value between 1 and the maximum block count. The Host Controller decrements the block count after each block transfer and stops when the count reaches zero. Setting the block count to 0 results in no data blocks is transferred.
+FFFFh|65535 Blocks
+---|---|
+...|...
+0002h|2 Bytes
+0001h|1 Bytes
+0000h|Stop count
