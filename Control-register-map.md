@@ -173,7 +173,8 @@ Offset 01Ch|`D31`-----`D00`|
 ***
 ####Capabilities Register (Offset 040h)
 ***
-####
+####ADMA System Address Register (Offset 058h)
 ***
+
 ###Conclusion regards to information usage.
 The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specification. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).
