@@ -1,7 +1,7 @@
 ###Summarise control register set used in RTL design.
 Table below doesn't list all the control registers that are in SD specification. The controller hasn't registers related to features that not implemented in current version. These registers are not considered here but they have reserved in RTL design for future use.
 
-|Standard register name | offset| Width, [bits]| AXI_Slave RTL register name|
+|Standard register name | offset| Width, [bits]|Register name in RTL design|
 ---|---|---|---|
 |[Argument2](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-2-register-offset-000h-rw)|0x00|32|slv_reg0|
 |[Block size](https://github.com/subutai-io/pars/wiki/Control-register-map#block-size-register-offset-004h)|0x04|16|slv_reg1|
