@@ -30,6 +30,20 @@ Table below doesn't list all the control registers that are in SD specification.
 |ADMA System Address|0x58|32|slv_reg22|
 |Host Control version|0xfe|16|There no slv_reg|
 
+###Configuration register types
+Configuration register fields are assigned one of the attributes described below:
+
+Register Attribute|Description
+---|---|
+RO|Read only register: Register bits are read-only and cannot be altered by software or any reset operation.
+ROC|Read-only status: These bits are initialized to zero at reset. Writes to these bits are ignored. Writes to these bits are ignored.|
+RW|Read-Write register: Register bits are read-write and may be either set or cleared by software to the desired state.|
+RW1C|Read-only status, Write-1-to-clear status: Register bits indicate status when read, a set bit indicating a status event may be cleared by writing a 1. Writing a 0 to RW1C bits has no effect.|
+RWAC| Read-Write, automatic clear register: The Host Driver requests a Host Controller operation by setting the bit. The Host Controllers shall clear the bit automatically when the operation of complete. Writing a 0 to RWAC bits has no effect.|
+HwInit| Hardware Initialised: Register bits are initialised by firmware or hardware mechanisms such as pin strapping or serial EEPROM. Bits are read-only after initialisation, and writes to these bits are ignored.|
+Rswd| Reserved. These bits are initialized to zero, and writes to them are ignored.
+WO| Write-only register. It is not physically implemented register. Rather, it is an address at which registers can be written.|
+
 > **Argument 2 Register (Offset 000h)**
 
-This register is used with the Auto CMD23 to set a 32-bit block count value to the argument of the CMD23 while executing [Auto CMD23](). If Auto CMD23 is used with ADMA, the full 32-bit block count value can be used. If Auto CMD23 is used without ADMA, the available block count value is limited by the Block Count register. 65535 blocks is the maximum value in this case.
+This register is used with the Auto CMD23 to set a 32-bit block count value to the argument of the CMD23 while executing [Auto CMD23](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature). If Auto CMD23 is used with ADMA, the full 32-bit block count value can be used. If Auto CMD23 is used without ADMA, the available block count value is limited by the Block Count register. 65535 blocks is the maximum value in this case.
