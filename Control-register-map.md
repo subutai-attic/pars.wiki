@@ -151,5 +151,10 @@ Offset 018h|`D31`-----`D00`|
 Offset 01Ch|`D31`-----`D00`|
 ||Command Response 96-127|
 
+***
+####Present State Register (Offset 024h)
+***
+####Host Control 1 Register (Offset 028h), [RW]
+***
 ###Conclusion regards to information usage.
 The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specification. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).
