@@ -89,7 +89,6 @@ Description|Start Bit|Transmission Bit|Command Index|Argument|CRC7|End Bit
 Bit position|47|46|[45-40]|[39-8]|[7-1]|0
 Width (bit)|1|1|6|32|7|1
 Value|"0"|"1"|x|x|x|"1"
-All commands have a fixed code length of 48 bits. 
 
-A command always starts with a start bit (always ‘0’), followed by the bit indicating the direction of transmission (host = ‘1’). The next 6 bits indicate the index of the command, this value being interpreted as a binary coded number (between 0 and 63). Some commands need an argument (e.g., an address), that is coded by 32 bits. A value denoted by ‘x’ indicates this variable is dependent on the command. All commands are protected by a CRC. Every command codeword is terminated by the end bit (always ‘1’).
+All commands have a fixed code length of 48 bits. A command always starts with a start bit (always ‘0’), followed by the bit indicating the direction of transmission (host = ‘1’). The next 6 bits indicate the index of the command, this value being interpreted as a binary coded number (between 0 and 63). Some commands need an argument (e.g., an address), that is coded by 32 bits. A value denoted by ‘x’ indicates this variable is dependent on the command. All commands are protected by a CRC. Every command codeword is terminated by the end bit (always ‘1’).
 ***
