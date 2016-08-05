@@ -153,6 +153,8 @@ Offset 01Ch|`D31`-----`D00`|
 ***
 ####Host Control 1 Register (Offset 028h), [RW]
 ***
+Clock Control Register (Offset 02Ch)
+***
 ####Timeout Control Register (Offset 02Eh)
 ***
 ####Software Reset Register (Offset 02Fh)
