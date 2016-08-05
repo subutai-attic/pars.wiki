@@ -1,5 +1,5 @@
 ###Summarise control register set used in RTL design.
-Table below doesn't list all the control registers that are specified in SD specification. The controller hasn't registers related to the features that are not implemented in current version. These registers are not considered here but they have reserved in RTL design for the future use.
+Table below doesn't list all the control registers that are specified in SD specification. It contains registers are used by controller. The controller hasn't registers related to the features that are not implemented in current version. For example: _Buffer Data Port_, SDMA System Address_ which are not used cause they related to previous controller version or such as _Maximum Current Capabilities_ and _Shared Bus Control_ e.t.c. which are related to features are hasn't been implemented in current version. These registers are not considered here but they have reserved in RTL design for the future use.
 
 |Standard register name | offset| Width, [bits]|Register name in RTL design|
 ---|---|---|---|
