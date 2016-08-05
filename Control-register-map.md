@@ -130,5 +130,11 @@ All commands have a fixed code length of 48 bits. A command always starts with a
 ---|---|
 0|No data transfer or Non DMA data transfer
 ***
+####Command Register (Offset 00Eh)
+The Host Driver shall check the Command Inhibit (DAT) bit and Command Inhibit (CMD) bit in the
+Present State register before writing to this register. Writing to the upper byte of this register triggers SD
+command generation. The Host Driver has the responsibility to write this register because the Host
+Controller does not protect for writing when Command Inhibit (CMD) is set.
+
 ###Conclusion regards to information usage.
 The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specification. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).
