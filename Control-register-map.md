@@ -124,3 +124,5 @@ All commands have a fixed code length of 48 bits. A command always starts with a
 ---|---|
 2|Disable
 
+####Control register map conclusion
+The page highlights the basic information concerning registers and their fields combined from all related SD and eMMC standard specification. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in reference.
