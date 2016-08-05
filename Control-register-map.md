@@ -1,14 +1,14 @@
 ###Summarise control register set used in RTL design.
 Table below doesn't list all the control registers that are specified in SD specification. It contains registers are used by controller. The controller hasn't registers related to the features that are not implemented in current version. For example: `Buffer Data Port`, `SDMA System Address` which are not used cause they related to previous controller version or such as `Maximum Current Capabilities` and `Shared Bus Control` which are related to features hasn't been implemented in current version. These registers are not considered here but they have reserved in RTL design for the future use.
 
-|Standard register name | offset| Width, [bits]|Register name in RTL design|
+|Standard register name | offset| Width, [bits]|Register name in RTL design, [module\reg]|
 ---|---|---|---|
-|[Argument2](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-2-register-offset-000h-rw)|0x00|32|slv_reg0 in sd_emmc_controller_S00_AXI|
-|[Block size](https://github.com/subutai-io/pars/wiki/Control-register-map#block-size-register-offset-004h)|0x04|16|slv_reg1 in sd_emmc_controller_S00_AXI|
-|[Block count](https://github.com/subutai-io/pars/wiki/Control-register-map#block-count-register-offset-006h-rw)|0x06|16|slv_reg1 in sd_emmc_controller_S00_AXI|
-|[Argument1](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-1-register-offset-008h-rw)|0x08|32|slv_reg2 in sd_emmc_controller_S00_AXI|
-|[Transfer mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)|0x0c|16|slv_reg3 in sd_emmc_controller_S00_AXI|
-|[Command](https://github.com/subutai-io/pars/wiki/Control-register-map#command-register-offset-00eh)|0x0e|16|slv_reg3 in sd_emmc_controller_S00_AXI|
+|[Argument2](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-2-register-offset-000h-rw)|0x00|32|sd_emmc_controller_S00_AXI\ slv_reg0|
+|[Block size](https://github.com/subutai-io/pars/wiki/Control-register-map#block-size-register-offset-004h)|0x04|16|sd_emmc_controller_S00_AXI\ slv_reg1|
+|[Block count](https://github.com/subutai-io/pars/wiki/Control-register-map#block-count-register-offset-006h-rw)|0x06|16|sd_emmc_controller_S00_AXI\ slv_reg1|
+|[Argument1](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-1-register-offset-008h-rw)|0x08|32|sd_emmc_controller_S00_AXI\ slv_reg2|
+|[Transfer mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)|0x0c|16|sd_emmc_controller_S00_AXI\ slv_reg3|
+|[Command](https://github.com/subutai-io/pars/wiki/Control-register-map#command-register-offset-00eh)|0x0e|16|sd_emmc_controller_S00_AXI\ slv_reg3|
 |[Response0](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x10|32|There no slv_reg|
 |[Response1](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x14|32|There no slv_reg|
 |[Response2](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x18|32|There no slv_reg|
