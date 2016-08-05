@@ -24,7 +24,7 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Error Interrupt status enable](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-status-enable-register-offset-036h)|0x36|16|sd_emmc_controller_S00_AXI\ slv_reg13|
 |[Normal Interrupt signal enable](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-signal-enable-register-offset-038h)|0x38|16|sd_emmc_controller_S00_AXI\ slv_reg14|
 |[Error Interrupt signal enable](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-signal-enable-register-offset-03ah)|0x3a|16|sd_emmc_controller_S00_AXI\ slv_reg14|
-|Capabilities|0x40|32|There no slv_reg|
+|[Capabilities](https://github.com/subutai-io/pars/wiki/Control-register-map#capabilities-register-offset-040h)|0x40|32|There no slv_reg|
 |ADMA System Address|0x58|32|sd_emmc_controller_S00_AXI\ slv_reg22|
 |Host Control version|0xfe|16|There no slv_reg|
 
