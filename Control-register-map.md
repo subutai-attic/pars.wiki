@@ -13,7 +13,7 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Response1](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x14|32|There no slv_reg|
 |[Response2](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x18|32|There no slv_reg|
 |[Response3](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x1c|32|There no slv_reg|
-|Present State|0x24|32|slv_reg9|
+|[Present State](https://github.com/subutai-io/pars/wiki/Control-register-map#present-state-register-offset-024h)|0x24|32|slv_reg9|
 |Host control1|0x28|8|slv_reg10|
 |Power control|0x29|8|slv_reg10|
 |Block gap control|0x2A|8|slv_reg10|
