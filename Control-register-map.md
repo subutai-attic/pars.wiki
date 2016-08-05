@@ -57,7 +57,7 @@ This register is used with the [Auto CMD23](https://github.com/subutai-io/pars/w
 | *Rsvd*|*Host SDMA buffer boundary, [RW]*|*Transfer block size, [RW]*|
 *`Host SDMA Buffer Boundary`* bits-field is not used in current version controller since ADMA used instead of SDMA.
 
-*`Transfer Block Size`*. This register specifies the block size of data transfers for CMD17, CMD18, CMD24, CMD25, and CMD53. Values ranging from 1 up to the maximum buffer size can be set. In case of memory, it shall be set up to 512 bytes.
+*`Transfer Block Size`* register specifies the block size of data transfers for CMD17, CMD18, CMD24, CMD25, and CMD53. Values ranging from 1 up to the maximum buffer size can be set. In case of memory, it shall be set up to 512 bytes.
 
 0800h|2048 Bytes
 ---|---|
@@ -96,13 +96,13 @@ All commands have a fixed code length of 48 bits. A command always starts with a
 |---------------|:---:|:---:|:---------------:|:---:|:---:|
 | *Rsvd*|*Mult/Sing block sel.,[RW]*|*Data trans dir sel,[RW]*|*Auto CMD Enable, [RW]*|*Block Count Enable,[RW]*|*DMA Enable,[RW]*|
 
-*`Mult/Sing block sel`*. This bit is set when issuing multiple-block transfer commands using DAT line. For any other commands, this bit shall be set to 0. If this bit is 0, it is not necessary to set the Block Count register.
+*`Mult/Sing block sel`* bit is set when issuing multiple-block transfer commands using DAT line. For any other commands, this bit shall be set to 0. If this bit is 0, it is not necessary to set the Block Count register.
 
 1|Multiple block
 ---|---|
 0|Single block
 
-*`Data trans dir sel`*. This bit defines the direction of DAT line data transfers. It is set to 0 for all other commands.
+*`Data trans dir sel`* bit defines the direction of DAT line data transfers. It is set to 0 for all other commands.
 
 1|Read (Card to Host)
 ---|---|
