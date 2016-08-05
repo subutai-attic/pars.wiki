@@ -46,11 +46,11 @@ Rswd| Reserved. These bits are initialized to zero, and writes to them are ignor
 WO| Write-only register. It is not physically implemented register. Rather, it is an address at which registers can be written.|
 
 ###Detailed register description
-> ####Argument 2 Register (Offset 000h), [RW]
+####Argument 2 Register (Offset 000h), [RW]
 
 This register is used with the [Auto CMD23](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature) to set a 32-bit block count value to the argument of the CMD23 while executing Auto CMD23. If Auto CMD23 is used with ADMA, the full 32-bit block count value can be used. If Auto CMD23 is used without ADMA, the available block count value is limited by the Block Count register. 65535 blocks is the maximum value in this case.
-
-> ####Block Size Register (Offset 004h)
+***
+####Block Size Register (Offset 004h)
 
 |`D15`| `D14` ----- `D12`|`D11` ----- `D00`|
 |-----|:-----------------------:|:------------------|
@@ -69,8 +69,8 @@ This register is used with the [Auto CMD23](https://github.com/subutai-io/pars/w
 0002h|2 Bytes
 0001h|1 Bytes
 0000h|No data transfer
-
-> ####Block Count Register (Offset 006h), [RW]
+***
+####Block Count Register (Offset 006h), [RW]
 
 This register is enabled when Block Count Enable in the Transfer Mode register is set to 1 and is valid only for multiple block transfers. The Host Driver shall set this register to a value between 1 and the maximum block count. The Host Controller decrements the block count after each block transfer and stops when the count reaches zero. Setting the block count to 0 results in no data blocks is transferred.
 
@@ -80,3 +80,4 @@ FFFFh|65535 Blocks
 0002h|2 Bytes
 0001h|1 Bytes
 0000h|Stop count
+***
