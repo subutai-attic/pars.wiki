@@ -29,3 +29,7 @@ Table below doesn't list all the control registers that are in SD specification.
 |Capabilities|0x40|32|There no slv_reg|
 |ADMA System Address|0x58|32|slv_reg22|
 |Host Control version|0xfe|16|There no slv_reg|
+
+> **Argument 2 Register (Offset 000h)**
+
+This register is used with the Auto CMD23 to set a 32-bit block count value to the argument of the CMD23 while executing [Auto CMD23](). If Auto CMD23 is used with ADMA, the full 32-bit block count value can be used. If Auto CMD23 is used without ADMA, the available block count value is limited by the Block Count register. 65535 blocks is the maximum value in this case.
