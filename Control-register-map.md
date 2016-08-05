@@ -1,5 +1,5 @@
 ###Summarise control register set used in RTL design.
-Table below doesn't list all the control registers that are specified in SD specification. The controller hasn't registers related to features that not implemented in current version. These registers are not considered here but they have reserved in RTL design for future use.
+Table below doesn't list all the control registers that are specified in SD specification. The controller hasn't registers related to the features that are not implemented in current version. These registers are not considered here but they have reserved in RTL design for the future use.
 
 |Standard register name | offset| Width, [bits]|Register name in RTL design|
 ---|---|---|---|
