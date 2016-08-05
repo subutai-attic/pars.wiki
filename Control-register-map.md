@@ -8,11 +8,11 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Block count](https://github.com/subutai-io/pars/wiki/Control-register-map#block-count-register-offset-006h-rw)|0x06|16|slv_reg1|
 |[Argument1](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-1-register-offset-008h-rw)|0x08|32|slv_reg2|
 |[Transfer mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)|0x0c|16|slv_reg3|
-|Command|0x0e|16|slv_reg3|
-|Response0|0x10|32|There no slv_reg|
-|Response1|0x14|32|There no slv_reg|
-|Response2|0x18|32|There no slv_reg|
-|Response3|0x1c|32|There no slv_reg|
+|[Command](https://github.com/subutai-io/pars/wiki/Control-register-map/_edit#command-register-offset-00eh)|0x0e|16|slv_reg3|
+|[Response0](https://github.com/subutai-io/pars/wiki/Control-register-map/_edit#response-register-offset-010h-roc)|0x10|32|There no slv_reg|
+|[Response1](https://github.com/subutai-io/pars/wiki/Control-register-map/_edit#response-register-offset-010h-roc)|0x14|32|There no slv_reg|
+|[Response2](https://github.com/subutai-io/pars/wiki/Control-register-map/_edit#response-register-offset-010h-roc)|0x18|32|There no slv_reg|
+|[Response3](https://github.com/subutai-io/pars/wiki/Control-register-map/_edit#response-register-offset-010h-roc)|0x1c|32|There no slv_reg|
 |Present State|0x24|32|slv_reg9|
 |Host control1|0x28|8|slv_reg10|
 |Power control|0x29|8|slv_reg10|
@@ -137,6 +137,19 @@ The Host Driver shall check the Command Inhibit (DAT) bit and Command Inhibit (C
 Present State register before writing to this register. Writing to the upper byte of this register triggers SD
 command generation. The Host Driver has the responsibility to write this register because the Host
 Controller does not protect for writing when Command Inhibit (CMD) is set.
+***
+####Response Register (Offset 010h), [ROC]
+This register is used to store responses from memory cards.
+
+Offset 010h|`D31`-----`D00`|
+|:---|:---:|:---:|
+||Command Response 0-31|
+Offset 014h|`D31`-----`D00`|
+||Command Response 32-63|
+Offset 018h|`D31`-----`D00`|
+||Command Response 64-95|
+Offset 01Ch|`D31`-----`D00`|
+||Command Response 96-127|
 
 ###Conclusion regards to information usage.
 The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specification. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).
