@@ -4,7 +4,7 @@ Pars Board
   3. [AXI Host Controller for eMMC](https://github.com/subutai-io/pars/wiki)
     * [Control register map](https://github.com/subutai-io/pars/wiki/Control-register-map)
       * [Summarise control register set](https://github.com/subutai-io/pars/wiki/Control-register-map)
-      * [Configuration register type]
+      * [Configuration register type](https://github.com/subutai-io/pars/wiki/Control-register-map#configuration-register-types)
     * [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
     * [AutoCMD23 feature functionality](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature)
     * [Reference list](https://github.com/subutai-io/pars/wiki/Reference-list)
