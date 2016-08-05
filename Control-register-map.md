@@ -7,7 +7,7 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Block size](https://github.com/subutai-io/pars/wiki/Control-register-map#block-size-register-offset-004h)|0x04|16|slv_reg1|
 |[Block count](https://github.com/subutai-io/pars/wiki/Control-register-map#block-count-register-offset-006h-rw)|0x06|16|slv_reg1|
 |[Argument1](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-1-register-offset-008h-rw)|0x08|32|slv_reg2|
-|Transfer mode|0x0c|16|slv_reg3|
+|[Transfer mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)|0x0c|16|slv_reg3|
 |Command|0x0e|16|slv_reg3|
 |Response0|0x10|32|There no slv_reg|
 |Response1|0x14|32|There no slv_reg|
