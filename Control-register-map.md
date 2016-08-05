@@ -109,12 +109,18 @@ All commands have a fixed code length of 48 bits. A command always starts with a
 0|Write (Host to Card)
 
 *`Auto CMD Enable`* field determines use of auto command functions. There are two methods to stop Multiple-block read and write operation:
-(1) Auto CMD12 Enable
-(2) Auto CMD23 Enable
+(1) Auto CMD12 Enable;
+(2) Auto CMD23 Enable;
 
 00b|Auto Command Disabled
 ---|---|
 01b|Auto CMD12 Enable
 10b|Auto CMD23 Enable
 11b|Reserved
+
+*`Block Count Enable`* bit is used to enable the Block Count register, which is only relevant for multiple block transfers. When this bit is 0, the Block Count register is disabled, which is useful in executing an infinite transfer. If ADMA2 data transfer is more than 65535 blocks, this bit shall be set to 0. In this case, data transfer length is designated by Descriptor Table.
+
+1|Enable
+---|---|
+2|Disable
 
