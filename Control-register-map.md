@@ -82,7 +82,7 @@ FFFFh|65535 Blocks
 0000h|Stop count
 ***
 ####Argument 1 Register (Offset 008h), [RW]
-*Command Argument 1*. The command argument is specified as bit39-8 of Command-Format in the Physical Layer Specification.
+*Command Argument 1*. The command argument is specified as bits 39-8 of Command-Format in the Physical Layer Specification.
 
 Description|Start Bit|Transmission Bit|Command Index|Argument|CRC7|End Bit
 ---|---|---|---|---|---|---|
