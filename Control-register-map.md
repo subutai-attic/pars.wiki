@@ -124,5 +124,11 @@ All commands have a fixed code length of 48 bits. A command always starts with a
 ---|---|
 2|Disable
 
+*`DMA Enable`* bit enables DMA functionality. DMA can be enabled only if it is supported as indicated in the Capabilities register. One of the DMA modes can be selected by DMA Select in the Host Control 1 register. If DMA is not supported, this bit is meaningless and shall always read 0. If this bit is set to 1, a DMA operation shall begin when the Host Driver writes to the upper byte of Command register (00Fh).
+
+1|DMA Data transfer
+---|---|
+0|No data transfer or Non DMA data transfer
+
 ###Conclusion regards to information usage.
 The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specification. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).
