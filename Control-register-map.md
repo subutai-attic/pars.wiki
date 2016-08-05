@@ -23,7 +23,7 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Normal Interrupt status enable](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-status-enable-register-offset-034h)|0x34|16|sd_emmc_controller_S00_AXI\ slv_reg13|
 |[Error Interrupt status enable](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-status-enable-register-offset-036h)|0x36|16|sd_emmc_controller_S00_AXI\ slv_reg13|
 |[Normal Interrupt signal enable](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-signal-enable-register-offset-038h)|0x38|16|sd_emmc_controller_S00_AXI\ slv_reg14|
-|[Error Interrupt signal enable](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-signal-enable-register-offset-03ah)|0x3A|16|sd_emmc_controller_S00_AXI\ slv_reg14|
+|[Error Interrupt signal enable](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-signal-enable-register-offset-03ah)|0x3a|16|sd_emmc_controller_S00_AXI\ slv_reg14|
 |Capabilities|0x40|32|There no slv_reg|
 |ADMA System Address|0x58|32|sd_emmc_controller_S00_AXI\ slv_reg22|
 |Host Control version|0xfe|16|There no slv_reg|
@@ -170,6 +170,10 @@ Offset 01Ch|`D31`-----`D00`|
 ####Normal Interrupt Signal Enable Register (Offset 038h)
 ***
 ####Error Interrupt Signal Enable Register (Offset 03Ah)
+***
+####Capabilities Register (Offset 040h)
+***
+####
 ***
 ###Conclusion regards to information usage.
 The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specification. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).
