@@ -92,6 +92,8 @@ Value|"0"|"1"|x|x|x|"1"
 All commands have a fixed code length of 48 bits. A command always starts with a start bit (always ‘0’), followed by the bit indicating the direction of transmission (host = ‘1’). The next 6 bits indicate the index of the command, this value being interpreted as a binary coded number (between 0 and 63). Some commands need an argument (e.g., an address), that is coded by 32 bits. A value denoted by ‘x’ indicates this variable is dependent on the command. All commands are protected by a CRC. Every command codeword is terminated by the end bit (always ‘1’).
 ***
 ####Transfer Mode Register (Offset 00Ch)
+This register is used to control the operation of data transfers. The Host Driver shall set this register before issuing a command which transfers data (Refer to Data Present Select in the Command register), or before issuing a Resume command. The Host Driver shall save the value of this register when the data transfer is suspended (as a result of a Suspend command) and restore it before issuing a Resume command. To prevent data loss, the Host controller shall implement write protection for this register during data transactions. Writes to this register shall be ignored when the Command Inhibit (DAT) in the Present State register is 1.
+
 |`D15`-----`D06`|`D05`|`D04`|`D03` ----- `D02`|`D01`|`D00`|
 |---------------|:---:|:---:|:---------------:|:---:|:---:|
 | *Rsvd*|*Mult/Sing block sel.,[RW]*|*Data trans dir sel,[RW]*|*Auto CMD Enable, [RW]*|*Block Count Enable,[RW]*|*DMA Enable,[RW]*|
