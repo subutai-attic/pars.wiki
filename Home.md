@@ -1,7 +1,7 @@
 ##AXI Host Controller for Embedded Multi-Media Card
 
 ###Scope
-This RTL design is to develop open hardware SD/eMMC host controller. Speed up the data exchange with memory cards in a low power consumption technology. To create a basis for a flexible extension of a memory card massive that allows to increase capacity, read/write data rate, reliability and security by using technology like RAID.
+This RTL design is to develop open hardware SD/eMMC host controller. Speed up the data exchange with memory cards in a low power consumption technology. It creates a basis for a flexible extension of a memory card massive that allows to increase capacity, read/write data rate, reliability and security by using technology like RAID.
 
 ###Introduction
 This controller is developed based on standard SD and eMMC [specifications](https://github.com/subutai-io/pars/wiki/Reference-list) from official sources and integrated with embedded Linux Arasan SDHCI driver.
