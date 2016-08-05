@@ -9,10 +9,10 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Argument1](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-1-register-offset-008h-rw)|0x08|32|slv_reg2|
 |[Transfer mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)|0x0c|16|slv_reg3|
 |[Command](https://github.com/subutai-io/pars/wiki/Control-register-map#command-register-offset-00eh)|0x0e|16|slv_reg3|
-|[Response0](https://github.com/subutai-io/pars/wiki/Control-register-map/_edit#response-register-offset-010h-roc)|0x10|32|There no slv_reg|
-|[Response1](https://github.com/subutai-io/pars/wiki/Control-register-map/_edit#response-register-offset-010h-roc)|0x14|32|There no slv_reg|
-|[Response2](https://github.com/subutai-io/pars/wiki/Control-register-map/_edit#response-register-offset-010h-roc)|0x18|32|There no slv_reg|
-|[Response3](https://github.com/subutai-io/pars/wiki/Control-register-map/_edit#response-register-offset-010h-roc)|0x1c|32|There no slv_reg|
+|[Response0](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x10|32|There no slv_reg|
+|[Response1](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x14|32|There no slv_reg|
+|[Response2](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x18|32|There no slv_reg|
+|[Response3](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x1c|32|There no slv_reg|
 |Present State|0x24|32|slv_reg9|
 |Host control1|0x28|8|slv_reg10|
 |Power control|0x29|8|slv_reg10|
