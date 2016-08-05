@@ -56,7 +56,7 @@ This register is used with the [Auto CMD23](https://github.com/subutai-io/pars/w
 |-----|:-----------------------:|:------------------|
 | *Rsvd*|*Host SDMA buffer boundary, [RW]*|*Transfer block size, [RW]*|
 *Host SDMA Buffer Boundary* bits-field is not used in current version controller since ADMA supported
-*Transfer Block Size.* This register specifies the block size of data transfers for CMD17, CMD18, CMD24, CMD25, and CMD53. Values ranging from 1 up to the maximum buffer size can be set.
+*Transfer Block Size.* This register specifies the block size of data transfers for CMD17, CMD18, CMD24, CMD25, and CMD53. Values ranging from 1 up to the maximum buffer size can be set. In case of memory, it shall be set up to 512 bytes.
 
 0800h|2048 Bytes
 ---|---|
