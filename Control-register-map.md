@@ -153,5 +153,17 @@ Offset 01Ch|`D31`-----`D00`|
 ***
 ####Host Control 1 Register (Offset 028h), [RW]
 ***
+####Timeout Control Register (Offset 02Eh)
+***
+####Software Reset Register (Offset 02Fh)
+***
+####Normal Interrupt Status Register (Offset 030h)
+***
+####Error Interrupt Status Register (Offset 032h)
+***
+####Normal Interrupt Status Enable Register (Offset 034h)
+***
+####Error Interrupt Status Enable Register (Offset 036h)
+***
 ###Conclusion regards to information usage.
 The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specification. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).
