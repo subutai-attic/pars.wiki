@@ -107,3 +107,14 @@ All commands have a fixed code length of 48 bits. A command always starts with a
 1|Read (Card to Host)
 ---|---|
 0|Write (Host to Card)
+
+*`Auto CMD Enable`* field determines use of auto command functions. There are two methods to stop Multiple-block read and write operation:
+(1) Auto CMD12 Enable
+(2) Auto CMD23 Enable
+
+00b|Auto Command Disabled
+---|---|
+01b|Auto CMD12 Enable
+10b|Auto CMD23 Enable
+11b|Reserved
+
