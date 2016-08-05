@@ -4,7 +4,7 @@ Table below doesn't list all the control registers that are in SD specification.
 |Standard register name | offset| Width, [bits]| AXI_Slave RTL register name|
 ---|---|---|---|
 |[Argument2](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-2-register-offset-000h-rw)|0x00|32|slv_reg0|
-|Block size|0x04|16|slv_reg1|
+|[Block size](https://github.com/subutai-io/pars/wiki/Control-register-map#block-size-register-offset-004h)|0x04|16|slv_reg1|
 |Block count|0x06|16|slv_reg1|
 |Argument1|0x08|32|slv_reg2|
 |Transfer mode|0x0c|16|slv_reg3|
