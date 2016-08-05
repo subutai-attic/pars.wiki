@@ -20,8 +20,8 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Software reset](https://github.com/subutai-io/pars/wiki/Control-register-map#software-reset-register-offset-02fh)|0x2f|8|sd_emmc_controller_S00_AXI\ slv_reg11|
 |[Normal Interrupt status](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-status-register-offset-030h)|0x30|16|sd_emmc_controller_S00_AXI\ slv_reg12|
 |[Error Interrupt status](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-status-register-offset-032h)|0x32|16|sd_emmc_controller_S00_AXI\ slv_reg12|
-|Normal Interrupt status enable|0x34|16|sd_emmc_controller_S00_AXI\ slv_reg13|
-|Error Interrupt status enable|0x36|16|sd_emmc_controller_S00_AXI\ slv_reg13|
+|[Normal Interrupt status enable](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-status-enable-register-offset-034h)|0x34|16|sd_emmc_controller_S00_AXI\ slv_reg13|
+|[Error Interrupt status enable]()|0x36|16|sd_emmc_controller_S00_AXI\ slv_reg13|
 |Normal Interrupt signal enable|0x38|16|sd_emmc_controller_S00_AXI\ slv_reg14|
 |Error Interrupt signal enable|0x3A|16|sd_emmc_controller_S00_AXI\ slv_reg14|
 |Capabilities|0x40|32|There no slv_reg|
