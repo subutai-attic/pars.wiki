@@ -13,9 +13,9 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Response1](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x14|32|There no slv_reg|
 |[Response2](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x18|32|There no slv_reg|
 |[Response3](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x1c|32|There no slv_reg|
-|[Present State](https://github.com/subutai-io/pars/wiki/Control-register-map#present-state-register-offset-024h)|0x24|32|slv_reg9 in sd_emmc_controller_S00_AXI|
-|[Host control1](https://github.com/subutai-io/pars/wiki/Control-register-map#host-control-1-register-offset-028h-rw)|0x28|8|slv_reg10 in sd_emmc_controller_S00_AXI|
-|Clock control|0x2c|16|slv_reg11 in sd_emmc_controller_S00_AXI|
+|[Present State](https://github.com/subutai-io/pars/wiki/Control-register-map#present-state-register-offset-024h)|0x24|32|sd_emmc_controller_S00_AXI\ slv_reg9|
+|[Host control1](https://github.com/subutai-io/pars/wiki/Control-register-map#host-control-1-register-offset-028h-rw)|0x28|8|sd_emmc_controller_S00_AXI\ slv_reg10|
+|Clock control|0x2c|16|sd_emmc_controller_S00_AXI\ slv_reg11|
 |Timeout control|0x2e|8|slv_reg11 in sd_emmc_controller_S00_AXI|
 |Software reset|0x2f|8|slv_reg11 in sd_emmc_controller_S00_AXI|
 |Normal Interrupt status|0x30|16|slv_reg12 in sd_emmc_controller_S00_AXI|
