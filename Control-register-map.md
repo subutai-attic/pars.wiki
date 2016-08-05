@@ -102,7 +102,7 @@ All commands have a fixed code length of 48 bits. A command always starts with a
 ---|---|
 0|Single block
 
-*`Data trans dir sel`* bit defines the direction of DAT line data transfers. It is set to 0 for all other commands.
+*`Data trans dir sel`* bit defines the direction of DAT line data transfers. The bit is set to 1 by the Host Driver to transfer data from the SD card to the SD Host Controller and it is set to 0 for all other commands.
 
 1|Read (Card to Host)
 ---|---|
