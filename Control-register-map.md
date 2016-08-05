@@ -5,7 +5,7 @@ Table below doesn't list all the control registers that are specified in SD spec
 ---|---|---|---|
 |[Argument2](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-2-register-offset-000h-rw)|0x00|32|slv_reg0|
 |[Block size](https://github.com/subutai-io/pars/wiki/Control-register-map#block-size-register-offset-004h)|0x04|16|slv_reg1|
-|Block count|0x06|16|slv_reg1|
+|[Block count](https://github.com/subutai-io/pars/wiki/Control-register-map#block-count-register-offset-006h-rw)|0x06|16|slv_reg1|
 |Argument1|0x08|32|slv_reg2|
 |Transfer mode|0x0c|16|slv_reg3|
 |Command|0x0e|16|slv_reg3|
@@ -71,6 +71,7 @@ This register is used with the [Auto CMD23](https://github.com/subutai-io/pars/w
 > ####Block Count Register (Offset 006h), [RW]
 
 This register is enabled when Block Count Enable in the Transfer Mode register is set to 1 and is valid only for multiple block transfers. The Host Driver shall set this register to a value between 1 and the maximum block count. The Host Controller decrements the block count after each block transfer and stops when the count reaches zero. Setting the block count to 0 results in no data blocks is transferred.
+
 FFFFh|65535 Blocks
 ---|---|
 ...|...
