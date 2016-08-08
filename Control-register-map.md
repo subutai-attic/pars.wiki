@@ -9,10 +9,10 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Argument1](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-1-register-offset-008h-rw)|0x08|32|sd_emmc_controller_S00_AXI\ slv_reg2|
 |[Transfer mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)|0x0c|16|sd_emmc_controller_S00_AXI\ slv_reg3|
 |[Command](https://github.com/subutai-io/pars/wiki/Control-register-map#command-register-offset-00eh)|0x0e|16|sd_emmc_controller_S00_AXI\ slv_reg3|
-|[Response0](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x10|32|There no slv_reg|
-|[Response1](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x14|32|There no slv_reg|
-|[Response2](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x18|32|There no slv_reg|
-|[Response3](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x1c|32|There no slv_reg|
+|[Response0](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x10|32|sd_cmd_master\ response_i[31:0]|
+|[Response1](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x14|32|sd_cmd_master\ response_i[63:32]|
+|[Response2](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x18|32|sd_cmd_master\ response_i[95:64]|
+|[Response3](https://github.com/subutai-io/pars/wiki/Control-register-map#response-register-offset-010h-roc)|0x1c|32|sd_cmd_master\ response_i[119:96]|
 |[Present State](https://github.com/subutai-io/pars/wiki/Control-register-map#present-state-register-offset-024h)|0x24|32|sd_emmc_controller_S00_AXI\ slv_reg9|
 |[Host control1](https://github.com/subutai-io/pars/wiki/Control-register-map#host-control-1-register-offset-028h-rw)|0x28|8|sd_emmc_controller_S00_AXI\ slv_reg10|
 |[Clock control](https://github.com/subutai-io/pars/wiki/Control-register-map#clock-control-register-offset-02ch)|0x2c|16|sd_emmc_controller_S00_AXI\ slv_reg11|
