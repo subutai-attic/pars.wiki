@@ -365,6 +365,50 @@ according to the _Capabilities_ register.
 0000b|TMCLK x 2 13
 ***
 ####Software Reset Register (Offset 02Fh)
+A reset pulse is generated when writing 1 to each bit of this register. After completing the reset, the Host Controller shall clear each bit. Because it takes some time to complete software reset, the Host Driver shall confirm that these bits are 0.
+
+`D07`-----`D03`|`D02`|`D01`|`D00`
+:---:|:---:|:---:|:---:|
+*Rsvd*|*SW Rst For DAT Line, [RWAC]*|*SW Rst For CMD Line, [RWAC]*|*SW Rst For All, [RWAC]*
+
+*`Software Reset For DAT Line`*. Only part of data circuit is reset. DMA circuit is also reset.  
+The following registers and bits are cleared by this bit:  
+
+***Buffer Data Port register***  
+*Buffer is cleared and initialized*  
+***Present State register***  
+*Buffer Read Enable*  
+*Buffer Write Enable*  
+*Read Transfer Active*  
+*Write Transfer Active*  
+*DAT Line Active*  
+*Command Inhibit (DAT)*  
+***Block Gap Control register***  
+*Continue Request*  
+*Stop At Block Gap Request*  
+***Normal Interrupt Status register***  
+*Buffer Read Ready*  
+*Buffer Write Ready**  
+*DMA Interrupt*  
+*Block Gap Event*  
+*Transfer Complete*  
+
+'1' - Reset;  
+'0' - Work;  
+
+*`Software Reset For CMD Line`*. Only part of command circuit is reset. The following registers and bits are cleared by this bit:  
+***Present State register***  
+*Command Inhibit (CMD)*  
+***Normal Interrupt Status register***  
+*Command Complete*  
+
+'1' - Reset;  
+'0' - Work;  
+
+*`Software Reset For All`*. This reset affects the entire Host Controller except for the card detection circuit. Register bits of type ROC, RW, RW1C, RWAC are cleared to 0. During its initialization, the Host Driver shall set this bit to 1 to reset the Host Controller. The Host Controller shall reset this bit to 0 when _Capabilities_ registers are valid and the Host Driver can read them. Additional use of **Software Reset For All** may not affect the value of the _Capabilities_ registers. If this bit is set to 1, the host driver should issue reset command and reinitialize the memory card.  
+
+'1' - Reset;  
+'0' - Work;  
 ***
 ####Normal Interrupt Status Register (Offset 030h)
 ***
