@@ -229,7 +229,7 @@ Card Det. Sig. Sel.| Card Det. Test Lev.| Extended Data Trans. Width|DMA Sel.|Hi
 '1' - High Speed Mode;  
 '0' - Normal Speed Mode;  
 
-*`Data Transfer Width`* bit selects the data width of the Host Controller. The Host Driver shall set it to match the data width of the SD card.
+*`Data Transfer Width`* bit selects the data width of the Host Controller. The Host Driver shall set it to match the data width of the SD card.  
 '1' - 4-bit mode;  
 '0' - 1-bit mode;  
 
