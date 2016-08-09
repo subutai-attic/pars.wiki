@@ -156,6 +156,16 @@ Offset 01Ch|`D31`-----`D00`|
 :---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 *Rsvd*|*CMD Line Sig. Lev., [RO]*|*DAT[3:0] Line Sig. Lev., [RO]*|*Write Protect Sw. Pin Lev., [RO]*|*Card Det. Pin. Lev., [RO]*|*Card state stable, [RO]*|*Card Ins., [RO]*|*Rsvd*|*Buff. Rd. Ena., [ROC]*|*Buff. Wr. Ena., [ROC]*|*Rd. Trans. Act., [ROC]*|*Wr. Trans. Act., [ROC]*|*Rsvd*|*Re-Tuning Req., [ROC]*|*DAT Line Act., [ROC]*|*Command Inhibit (DAT), [ROC]*|*Command Inhibit (CMD), [ROC]*
 
+*`CMD Line Signal Level`*. This status is used to check the CMD line level to recover from errors, and for debugging.
+
+*`DAT[3:0] Line Signal Level`*. This status is used to check the DAT line level to recover from errors, and for debugging. This is especially useful in detecting the busy signal level from DAT[0].
+
+*`Write Protect Switch Pin Level`*. The Write Protect Switch is supported for memory and combo cards. This bit reflects the SDWP# pin. 
+'1' - Write Enabled(**SDWP#=1**);  
+'0' - Write protected(**SDWP#=0**);
+
+*`Card Detect Pin Level`*. 
+
 ***
 ####Host Control 1 Register (Offset 028h), [RW]
 ***
