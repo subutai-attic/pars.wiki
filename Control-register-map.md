@@ -151,6 +151,11 @@ Offset 01Ch|`D31`-----`D00`|
 
 ***
 ####Present State Register (Offset 024h)
+
+`D31`-----`D25`|`D24`|`D23`-----`D20`|`D19`|`D18`|`D17`|`D16`|`D15`-----`D12`|`D11`|`D10`|`D09`|`D08`|`D07`-----`D04`|`D03`|`D02`|`D01`|`D00`
+---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+Rsvd|CMD Line Sig. Lev.|DAT[3:0] Line Sig. Lev.|Write Protect Sw. Pin Lev.|Card state stable|Card Ins.|Rsvd|Buff. Rd. Ena.|Buff. Wr. Ena.|Rd. Trans. Act.|Wr. Trans. Act.|Rsvd|Re-Tuning Req.|DAT Line Act.|Command Inhibit (DAT)|Command Inhibit (CMD)
+
 ***
 ####Host Control 1 Register (Offset 028h), [RW]
 ***
