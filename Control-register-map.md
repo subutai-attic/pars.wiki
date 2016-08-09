@@ -283,6 +283,17 @@ N - 1|Base Clock * M / N
 001h|Base Clock * M / 2
 000h|Base Clock * M
 
+*`Upper Bits of SDCLK Frequency Select`*. Host Controller Version 1.00 and 2.00 do not support these bits and they are treated as 00b fixed value (ROC).  
+Host Controller Version 3.00 shall support these bits to expand SDCLK Frequency Select to 10-bit. Bit 07-06 is assigned to bit 09-08 of clock divider in SDCLK Frequency Select.
+
+*`Clock Generator Select`*. Host Controller Version 3.00 supports this bit. This bit is used to select the clock generator mode in **SDCLK Frequency Select**.  
+If the Programmable Clock Mode is supported (non-zero value is set to **Clock Multiplier** in the *Capabilities* register), this bit attribute is RW, and if not supported, this bit attribute is RO and zero is read.  
+
+This bit depends on the setting of Preset Value Enable in the _Host Control 2_ register.  
+If the **Preset Value Enable = 0**, this bit is set by Host Driver.  
+If the **Preset Value Enable = 1**, this bit is automatically set to a value specified in one of Preset Value registers.  
+'1' - Programmable Clock Mode;  
+'0' - Divided Clock Mode;  
 ***
 ####Timeout Control Register (Offset 02Eh)
 ***
