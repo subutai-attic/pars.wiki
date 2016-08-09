@@ -192,6 +192,15 @@ Offset 01Ch|`D31`-----`D00`|
 '1' - DAT Line Active;  
 '0' - DAT Line Inactive;  
 
+*`Command Inhibit (DAT)`*. This status bit is generated if either the **DAT Line Active** or the **Read Transfer Active** is set to 1. If this bit is 0, it indicates the Host Controller can issue the next SD/eMMC Command. Commands with busy signal belong to **Command Inhibit (DAT)** (ex. R1b, R5b type). Changing from 1 to 0 generates a **Transfer Complete** interrupt in the *Normal Interrupt Status* register.  
+'1' - Cannot issue command which uses the DAT line;  
+'0' - Can issue command which uses the DAT line;  
+
+*`Command Inhibit (CMD)`*. If this bit is 0, it indicates the CMD line is not in use and the Host Controller can issue a SD Command using the CMD line.  
+'1' - Can not issue command;  
+'0' - Can issue command using only ***CMD*** line;  
+
+
 ***
 ####Host Control 1 Register (Offset 028h), [RW]
 ***
