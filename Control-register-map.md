@@ -172,6 +172,8 @@ Offset 01Ch|`D31`-----`D00`|
 ***
 ####Error Interrupt Signal Enable Register (Offset 03Ah)
 ***
+####Auto CMD Error Status Register (Offset 03Ch)
+***
 ####Capabilities Register (Offset 040h)
 ***
 ####ADMA System Address Register (Offset 058h)
