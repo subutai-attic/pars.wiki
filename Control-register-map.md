@@ -131,10 +131,11 @@ This register is used to control the operation of data transfers. The Host Drive
 0|No data transfer or Non DMA data transfer
 ***
 ####Command Register (Offset 00Eh)
-The Host Driver shall check the Command Inhibit (DAT) bit and Command Inhibit (CMD) bit in the
-Present State register before writing to this register. Writing to the upper byte of this register triggers SD
-command generation. The Host Driver has the responsibility to write this register because the Host
-Controller does not protect for writing when Command Inhibit (CMD) is set.
+The Host Driver shall check the **Command Inhibit (DAT)** bit and **Command Inhibit (CMD)** bit in the _Present State_ register before writing to this register. Writing to the upper byte of this register triggers SD command generation. The Host Driver has the responsibility to write this register because the Host Controller does not protect for writing when **Command Inhibit (CMD)** is set.
+
+`D15`-`D14`|`D13`-----`D08`|`D07`-`D06`|`D05`|`D04`|`D03`|`D02`|`D01`-`D00`
+:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+*Rsvd*|*Command Index, [RW]*|*Command Type, [RW]*|*Data Present Select, [RW]*|*Command Index Check Ena., [RW]*|*Command CRC Check Ena., [RW]*|*Rsvd*|*Response Type Sel., [RW]*
 ***
 ####Response Register (Offset 010h), [ROC]
 This register is used to store responses from memory cards.
@@ -150,6 +151,7 @@ Offset 01Ch|`D31`-----`D00`|
 ||Command Response 96-127|
 ***
 ####Present State Register (Offset 024h)
+The Host Driver can get status of the Host Controller from this 32-bit read only register.  
 
 `D31`-----`D25`|`D24`|`D23`-----`D20`|`D19`|`D18`|`D17`|`D16`|`D15`-----`D12`|`D11`|`D10`|`D09`|`D08`|`D07`-----`D04`|`D03`|`D02`|`D01`|`D00`
 :---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
