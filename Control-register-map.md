@@ -176,6 +176,22 @@ Offset 01Ch|`D31`-----`D00`|
 
 *`Card State Stable`*. This bit is used for testing. If it is 0, the **Card Detect Pin Level** is not stable. If this bit is set to 1, it means the **Card Detect Pin Level** is stable. No Card state can be detected by this bit is set to 1 and **Card Inserted** is set to 0. The **Software Reset For All** in the Software Reset register shall not affect this bit.
 
+*`Card Inserted`*. This bit indicates whether a card has been inserted. The Host Controller shall debounce this signal so that the Host Driver will not need to wait for it to stabilize.  
+'1' - Card Inserted;  
+'0' - Reset or De-bouncing or No card;  
+
+*`Buffer Read Enable`*. This status is used for non-DMA read transfers. It is not used in current version of controller.
+
+*`Buffer Write Enable`*. This status is used for non-DMA read transfers. It is not used in current version of controller.
+
+*`Re-Tuning Request`*. Host Controller may request Host Driver to execute re-tuning sequence by setting this bit when the data window is shifted by temperature drift and a tuned sampling point does not have a good margin to receive correct data.  
+'1' - Sampling clock needs re-tuning;  
+'0' - Fixed or well tuned sampling clock;  
+
+*`DAT Line Active`*. This bit indicates whether one of the DAT line on SD Bus is in use.  
+'1' - DAT Line Active;  
+'0' - DAT Line Inactive;  
+
 ***
 ####Host Control 1 Register (Offset 028h), [RW]
 ***
