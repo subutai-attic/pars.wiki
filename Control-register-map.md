@@ -153,8 +153,8 @@ Offset 01Ch|`D31`-----`D00`|
 ####Present State Register (Offset 024h)
 
 `D31`-----`D25`|`D24`|`D23`-----`D20`|`D19`|`D18`|`D17`|`D16`|`D15`-----`D12`|`D11`|`D10`|`D09`|`D08`|`D07`-----`D04`|`D03`|`D02`|`D01`|`D00`
----|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-Rsvd|CMD Line Sig. Lev.|DAT[3:0] Line Sig. Lev.|Write Protect Sw. Pin Lev.|Card state stable|Card Ins.|Rsvd|Buff. Rd. Ena.|Buff. Wr. Ena.|Rd. Trans. Act.|Wr. Trans. Act.|Rsvd|Re-Tuning Req.|DAT Line Act.|Command Inhibit (DAT)|Command Inhibit (CMD)
+:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+*Rsvd*|*CMD Line Sig. Lev., [RO]**|DAT[3:0] Line Sig. Lev., [RO]*|*Write Protect Sw. Pin Lev., [RO]*|*Card Det. Pin. Lev., [RO]*|*Card state stable, [RO]*|*Card Ins., [RO]*|*Rsvd*|*Buff. Rd. Ena., [ROC]*|*Buff. Wr. Ena., [ROC]*|*Rd. Trans. Act., [ROC]*|*Wr. Trans. Act., [ROC]*|*Rsvd*|*Re-Tuning Req., [ROC]*|*DAT Line Act., [ROC]*|*Command Inhibit (DAT), [ROC]*|*Command Inhibit (CMD), [ROC]*
 
 ***
 ####Host Control 1 Register (Offset 028h), [RW]
