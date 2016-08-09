@@ -309,6 +309,9 @@ Note: This is useful when using PLL for a clock oscillator that requires setup t
 '0' - Stop;
 ***
 ####Timeout Control Register (Offset 02Eh)
+At the initialization of the Host Controller, the Host Driver shall set the **Data Timeout Counter Value**
+according to the _Capabilities_ register.
+
 ***
 ####Software Reset Register (Offset 02Fh)
 ***
