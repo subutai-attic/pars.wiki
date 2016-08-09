@@ -207,6 +207,18 @@ Offset 01Ch|`D31`-----`D00`|
 :---:|:---:|:---:|:---:|:---:|:---:|:---:|
 Card Det. Sig. Sel.| Card Det. Test Lev.| Extended Data Trans. Width|DMA Sel.|High Speed Ena.|Data Trans. Width|LED Control|
 
+*`Card Detect Signal Selection`* bit selects source for the card detection.  
+'1' - The Card Detect Test Level is selected (for test purpose);  
+'0' - **CD#** is selected (for normal use);  
+
+*`Card Detect Test Level`* bit is enabled while the Card Detect Signal Selection is set to 1 and it indicates card inserted or not.  
+'1' - Card Inserted;  
+'0' - No card;  
+
+*`Extended Data Transfer Width`* bit controls 8-bit bus width mode for embedded device. Support of this function is indicated in **8-bit Support for Embedded Device** in the Capabilities register. If a device supports 8-bit bus mode, this bit may be set to 1. If this bit is 0, bus width is controlled by **Data Transfer Width** in the *Host Control 1* register. This bit is not effective when multiple devices are installed on a bus slot (**Slot Type** is set to 10b in the *Capabilities* register). In this case, each device bus width is controlled by **Bus Width Preset** field in the *Shared Bus Control* register.  
+'1' - 8-bit Bus Width;  
+'0' - Bus Width is Selected by **Data Transfer Width**;  
+
 
 ***
 ####Clock Control Register (Offset 02Ch)
@@ -236,4 +248,4 @@ Card Det. Sig. Sel.| Card Det. Test Lev.| Extended Data Trans. Width|DMA Sel.|Hi
 ####Host Controller Version Register (Offset 0FEh)
 ***
 ###Conclusion regards to information usage.
-The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specification. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).
+The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specifications. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).
