@@ -138,6 +138,41 @@ The Host Driver shall check the **Command Inhibit (DAT)** bit and **Command Inhi
 `D15`-`D14`|`D13`-----`D08`|`D07`-`D06`|`D05`|`D04`|`D03`|`D02`|`D01`-`D00`
 :---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 *Rsvd*|*Command Index, [RW]*|*Command Type, [RW]*|*Data Present Select, [RW]*|*Command Index Check Ena., [RW]*|*Command CRC Check Ena., [RW]*|*Rsvd*|*Response Type Sel., [RW]*
+
+*`Command Index`*. These bits shall be set to the command number (CMD0-63, ACMD0-63) that is specified in bits 45-40 of the Command-Format in the Physical Layer Specification and SDIO Card Specification.  
+
+*`Command Type`*. There are three types of special commands: Suspend, Resume and Abort. These bits shall be set to 00b for all other commands.
+
+11b|Abort|CMD12, CMD52 for writing "I/O Abort" in CCCR
+:---|:---|:---|
+10b|Resume|CMD52 for writing "Function Select" in CCCR
+01b|Suspend|CMD52 for writing "Bus Suspend" in CCCR
+00b|Normal|Other commands
+
+*`Data Present Select`* bit is set to 1 to indicate that data is present and shall be transferred using
+the ***DAT*** line. It is set to 0 for the following:
+
+(1) Commands using only CMD line (ex. CMD52).  
+(2) Commands with no data transfer but using busy signal on DAT[0] line (R1b or R5b ex. CMD38).  
+(3) Resume command.  
+'1' - Data Present;  
+'0' - No Data Present;  
+
+*`Command Index Check Enable`*. If this bit is set to 1, the Host Controller shall check the Index field in the response to see if it has the same value as the command index. If it is not, it is reported as a Command Index Error. If this bit is set to 0, the Index field is not checked.  
+'1' - Enable;  
+'0' - Disable;  
+
+*`Command CRC Check Enable`*. If this bit is set to 1, the Host Controller shall check the CRC field in the response. If an error is detected, it is reported as a Command CRC Error. If this bit is set to 0, the CRC field is not checked. The position of CRC field is determined according to the length of the response.   
+'1' - Enable;  
+'0' - Disable;  
+
+*`Response Type Select`*.  
+
+00|No Response
+---|:---|
+01|Response Length 136
+10|Response Length 48
+11|Response Length 48 check Busy after response
 ***
 ####Response Register (Offset 010h), [ROC]
 This register is used to store responses from memory cards.
