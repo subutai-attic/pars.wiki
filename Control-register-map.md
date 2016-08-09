@@ -238,6 +238,51 @@ Card Det. Sig. Sel.| Card Det. Test Lev.| Extended Data Trans. Width|DMA Sel.|Hi
 '0' - LED off;  
 ***
 ####Clock Control Register (Offset 02Ch)
+At the initialization of the Host Controller, the Host Driver shall set the **SDCLK Frequency Select** according to the *Capabilities* register.
+
+`D15`-----`D08`|`D07`-`D06`|`D05`|`D04`-`D03`|`D02`|`D01`|`D00`
+:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+*SDCLK Frequency Sel., [RW]*|*Upper bits of SDCLK Freq. Sel., [RW]*|*Clock Generator Sel., [RW]*|*Rsvd*|*SD Clock Ena., [RW]*|*Internal Clock Stable, [ROC]*|*Internal Clock Ena.,[RW]*
+
+*`SDCLK Frequency Select`*. This register is used to select the frequency of SDCLK pin. The definition of this field is dependent on the Host Controller Version.  
+**(1) 8-bit Divided Clock Mode**  
+This mode is supported by the Host Controller Version 1.00 and 2.00.
+
+80h|base clock divided by 256
+---|:---|
+40h|base clock divided by 128
+20h|base clock divided by 64
+10h|base clock divided by 32
+08h|base clock divided by 16
+04h|base clock divided by 8
+02h|base clock divided by 4
+01h|base clock divided by 2
+00h|Base clock (10MHz-63MHz)
+
+**(2) 10-bit Divided Clock Mode.**  
+Host Controller Version 3.00 supports this mandatory mode instead of the 8-bit Divided Clock Mode. The length of divider is extended to10 bits and all divider values shall be supported.  
+
+3FFh|1/2046 Divided Clock
+---|:---|
+......|.......................
+N|1/2N Divided Clock (Duty 50%)
+......|.......................
+002h|1/4 Divided Clock
+001h|1/2 Divided Clock
+000h|Base Clock (10MHz-255MHz)
+
+**(3) Programmable Clock Mode**  
+Host Controller Version 3.00 supports this mode as optional. A non-zero value set to Clock Multiplier in the Capabilities register indicates support of this clock mode.
+
+3FFh|Base Clock * M / 1024
+---|:---|
+......|.......................
+N - 1|Base Clock * M / N
+......|.......................
+002h|Base Clock * M / 3
+001h|Base Clock * M / 2
+000h|Base Clock * M
+
 ***
 ####Timeout Control Register (Offset 02Eh)
 ***
