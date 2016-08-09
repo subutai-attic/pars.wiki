@@ -284,7 +284,7 @@ N - 1|Base Clock * M / N
 000h|Base Clock * M
 
 *`Upper Bits of SDCLK Frequency Select`*. Host Controller Version 1.00 and 2.00 do not support these bits and they are treated as 00b fixed value (ROC).  
-Host Controller Version 3.00 shall support these bits to expand SDCLK Frequency Select to 10-bit. Bit 07-06 is assigned to bit 09-08 of clock divider in SDCLK Frequency Select.
+Host Controller Version 3.00 shall support these bits to expand **SDCLK Frequency Select** to 10-bit. Bit 07-06 is assigned to bit 09-08 of clock divider in **SDCLK Frequency Select**.
 
 *`Clock Generator Select`*. Host Controller Version 3.00 supports this bit. This bit is used to select the clock generator mode in **SDCLK Frequency Select**.  
 If the Programmable Clock Mode is supported (non-zero value is set to **Clock Multiplier** in the *Capabilities* register), this bit attribute is RW, and if not supported, this bit attribute is RO and zero is read.  
@@ -294,6 +294,19 @@ If the **Preset Value Enable = 0**, this bit is set by Host Driver.
 If the **Preset Value Enable = 1**, this bit is automatically set to a value specified in one of Preset Value registers.  
 '1' - Programmable Clock Mode;  
 '0' - Divided Clock Mode;  
+
+*`SD Clock Enable`*. The Host Controller shall stop ***SDCLK*** when writing this bit to 0. **SDCLK Frequency Select** can be changed when this bit is 0. Then, the Host Controller shall maintain the same clock frequency until ***SDCLK*** is stopped (Stop at ***SDCLK***=0). If the **Card Inserted** in the *Present State* register is cleared, this bit shall be cleared.  
+'1' - Enable;  
+'0' - Disable;  
+
+*`Internal Clock Stable`* bit is set to 1 when SD Clock is stable after writing to **Internal Clock Enable** in this register to 1. The SD Host Driver shall wait to set **SD Clock Enable** until this bit is set to 1.  
+Note: This is useful when using PLL for a clock oscillator that requires setup time.  
+'1' - Ready;  
+'0' - Not ready;  
+
+*`Internal Clock Enable`* bit is set to 0 when the Host Driver is not using the Host Controller or the Host Controller awaits a wakeup interrupt. The Host Controller should stop its internal clock to go very low power state. Still, registers shall be able to be read and written. Clock starts to oscillate when this bit is set to 1. When clock oscillation is stable, the Host Controller shall set **Internal Clock Stable** in this register to 1. This bit shall not affect card detection.  
+'1' - Oscillate;  
+'0' - Stop;
 ***
 ####Timeout Control Register (Offset 02Eh)
 ***
