@@ -200,9 +200,14 @@ Offset 01Ch|`D31`-----`D00`|
 '1' - Can not issue command;  
 '0' - Can issue command using only ***CMD*** line;  
 
-
 ***
 ####Host Control 1 Register (Offset 028h), [RW]
+
+`D07`|`D06`|`D05`|`D04`-`D03`|`D02`|`D01`|`D00`
+:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+Card Det. Sig. Sel.| Card Det. Test Lev.| Extended Data Trans. Width|DMA Sel.|High Speed Ena.|Data Trans. Width|LED Control|
+
+
 ***
 ####Clock Control Register (Offset 02Ch)
 ***
