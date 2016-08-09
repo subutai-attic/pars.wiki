@@ -45,14 +45,15 @@ WO| Write-only register. It is not physically implemented register. Rather, it i
 
 ###Detailed register description
 ####Argument 2 Register (Offset 000h), [RW]
-
-This register is used with the [Auto CMD23](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature) to set a 32-bit block count value to the argument of the CMD23 while executing Auto CMD23. If Auto CMD23 is used with ADMA, the full 32-bit block count value can be used. If Auto CMD23 is used without ADMA, the available block count value is limited by the Block Count register. 65535 blocks is the maximum value in this case.
+This register is used with the [Auto CMD23](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature) to set a 32-bit block count value to the argument of the CMD23 while executing Auto CMD23. If Auto CMD23 is used with ADMA, the full 32-bit block count value can be used. If Auto CMD23 is used without ADMA, the available block count value is limited by the _Block Count_ register. 65535 blocks is the maximum value in this case.
 ***
 ####Block Size Register (Offset 004h)
+This register is used to configure the number of bytes in a data block.  
 
 |`D15`| `D14` ----- `D12`|`D11` ----- `D00`|
 |-----|:-----------------------:|:------------------|
 | *Rsvd*|*Host SDMA buffer boundary, [RW]*|*Transfer block size, [RW]*|
+
 *`Host SDMA Buffer Boundary`* bits-field is not used in current version controller since ADMA used instead of SDMA.
 
 *`Transfer Block Size`* register specifies the block size of data transfers for CMD17, CMD18, CMD24, CMD25, and CMD53. Values ranging from 1 up to the maximum buffer size can be set. In case of memory, it shall be set up to 512 bytes.
@@ -68,8 +69,8 @@ This register is used with the [Auto CMD23](https://github.com/subutai-io/pars/w
 0000h|No data transfer
 ***
 ####Block Count Register (Offset 006h), [RW]
-
-This register is enabled when Block Count Enable in the Transfer Mode register is set to 1 and is valid only for multiple block transfers. The Host Driver shall set this register to a value between 1 and the maximum block count. The Host Controller decrements the block count after each block transfer and stops when the count reaches zero. Setting the block count to 0 results in no data blocks is transferred.
+This register is used to configure the number of data blocks.  
+This register is enabled when **Block Count Enable** in the _Transfer Mode_ register is set to 1 and is valid only for multiple block transfers. The Host Driver shall set this register to a value between 1 and the maximum block count. The Host Controller decrements the block count after each block transfer and stops when the count reaches zero. Setting the block count to 0 results in no data blocks is transferred.
 
 FFFFh|65535 Blocks
 ---|---|
@@ -79,6 +80,7 @@ FFFFh|65535 Blocks
 0000h|Stop count
 ***
 ####Argument 1 Register (Offset 008h), [RW]
+This register contains the SD/eMMC Command Argument.  
 *Command Argument 1*. The command argument is specified as bits 39-8 of Command-Format in the Physical Layer Specification.
 
 Description|Start Bit|Transmission Bit|Command Index|Argument|CRC7|End Bit
@@ -90,19 +92,19 @@ Value|"0"|"1"|x|x|x|"1"
 All commands have a fixed code length of 48 bits. A command always starts with a start bit (always ‘0’), followed by the bit indicating the direction of transmission (host = ‘1’). The next 6 bits indicate the index of the command, this value being interpreted as a binary coded number (between 0 and 63). Some commands need an argument (e.g., an address), that is coded by 32 bits. A value denoted by ‘x’ indicates this variable is dependent on the command. All commands are protected by a CRC. Every command codeword is terminated by the end bit (always ‘1’).
 ***
 ####Transfer Mode Register (Offset 00Ch)
-This register is used to control the operation of data transfers. The Host Driver shall set this register before issuing a command which transfers data (Refer to Data Present Select in the Command register), or before issuing a Resume command. The Host Driver shall save the value of this register when the data transfer is suspended (as a result of a Suspend command) and restore it before issuing a Resume command. To prevent data loss, the Host controller shall implement write protection for this register during data transactions. Writes to this register shall be ignored when the Command Inhibit (DAT) in the Present State register is 1.
+This register is used to control the operation of data transfers. The Host Driver shall set this register before issuing a command which transfers data (Refer to **Data Present Select** in the _Command_ register), or before issuing a Resume command. The Host Driver shall save the value of this register when the data transfer is suspended (as a result of a Suspend command) and restore it before issuing a Resume command. To prevent data loss, the Host controller shall implement write protection for this register during data transactions. Writes to this register shall be ignored when the **Command Inhibit (DAT)** in the _Present State_ register is 1.
 
 |`D15`-----`D06`|`D05`|`D04`|`D03` ----- `D02`|`D01`|`D00`|
 |---------------|:---:|:---:|:---------------:|:---:|:---:|
 | *Rsvd*|*Mult/Sing block sel.,[RW]*|*Data trans dir sel,[RW]*|*Auto CMD Enable, [RW]*|*Block Count Enable,[RW]*|*DMA Enable,[RW]*|
 
-*`Mult/Sing block sel`* bit is set when issuing multiple-block transfer commands using DAT line. For any other commands, this bit shall be set to 0. If this bit is 0, it is not necessary to set the Block Count register.
+*`Mult/Sing block sel`* bit is set when issuing multiple-block transfer commands using DAT line. For any other commands, this bit shall be set to 0. If this bit is 0, it is not necessary to set the _Block Count_ register.
 
 1|Multiple block
 ---|---|
 0|Single block
 
-*`Data trans dir sel`* bit defines the direction of DAT line data transfers. The bit is set to 1 by the Host Driver to transfer data from the SD card to the SD Host Controller and it is set to 0 for all other commands.
+*`Data trans dir sel`* bit defines the direction of DAT line data transfers. The bit is set to 1 by the Host Driver to transfer data from the memory card to the SD Host Controller and it is set to 0 for all other commands.
 
 1|Read (Card to Host)
 ---|---|
@@ -118,13 +120,13 @@ This register is used to control the operation of data transfers. The Host Drive
 10b|Auto CMD23 Enable
 11b|Reserved
 
-*`Block Count Enable`* bit is used to enable the Block Count register, which is only relevant for multiple block transfers. When this bit is 0, the Block Count register is disabled, which is useful in executing an infinite transfer. If ADMA2 data transfer is more than 65535 blocks, this bit shall be set to 0. In this case, data transfer length is designated by Descriptor Table.
+*`Block Count Enable`* bit is used to enable the _Block Count_ register, which is only relevant for multiple block transfers. When this bit is 0, the _Block Count_ register is disabled, which is useful in executing an infinite transfer. If ADMA2 data transfer is more than 65535 blocks, this bit shall be set to 0. In this case, data transfer length is designated by Descriptor Table.
 
 1|Enable
 ---|---|
 2|Disable
 
-*`DMA Enable`* bit enables DMA functionality. DMA can be enabled only if it is supported as indicated in the Capabilities register. One of the DMA modes can be selected by DMA Select in the Host Control 1 register. If DMA is not supported, this bit is meaningless and shall always read 0. If this bit is set to 1, a DMA operation shall begin when the Host Driver writes to the upper byte of Command register (00Fh).
+*`DMA Enable`* bit enables DMA functionality. DMA can be enabled only if it is supported as indicated in the _Capabilities_ register. One of the DMA modes can be selected by **DMA Select** in the _Host Control 1_ register. If DMA is not supported, this bit is meaningless and shall always read 0. If this bit is set to 1, a DMA operation shall begin when the Host Driver writes to the upper byte of _Command_ register (00Fh).
 
 1|DMA Data transfer
 ---|---|
