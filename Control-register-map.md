@@ -160,11 +160,21 @@ Offset 01Ch|`D31`-----`D00`|
 
 *`DAT[3:0] Line Signal Level`*. This status is used to check the DAT line level to recover from errors, and for debugging. This is especially useful in detecting the busy signal level from DAT[0].
 
-*`Write Protect Switch Pin Level`*. The Write Protect Switch is supported for memory and combo cards. This bit reflects the SDWP# pin. 
-'1' - Write Enabled(**SDWP#=1**);  
-'0' - Write protected(**SDWP#=0**);
+`D23`|DAT[3]
+---|---|
+`D22`|DAT[2]
+`D21`|DAT[1]
+`D20`|DAT[0]
 
-*`Card Detect Pin Level`*. 
+*`Write Protect Switch Pin Level`*. The Write Protect Switch is supported for memory and combo cards. This bit reflects the **WP#** pin.  
+'1' - Write Enabled(**WP#** = 1);  
+'0' - Write protected(**WP#** = 0);
+
+*`Card Detect Pin Level`*. This bit reflects the inverse value of the **CD#** pin. Debouncing is not performed on this bit. This bit may be valid when **Card State Stable** is set to 1, but it is not guaranteed because of propagation delay. Use of this bit is limited to testing since it must be debounced by software.  
+'1' - Card Present (**CD#** = 1);  
+'0' - No card Present (**CD#** = 0);  
+
+*`Card State Stable`*. This bit is used for testing. If it is 0, the **Card Detect Pin Level** is not stable. If this bit is set to 1, it means the **Card Detect Pin Level** is stable. No Card state can be detected by this bit is set to 1 and **Card Inserted** is set to 0. The **Software Reset For All** in the Software Reset register shall not affect this bit.
 
 ***
 ####Host Control 1 Register (Offset 028h), [RW]
