@@ -148,7 +148,6 @@ Offset 018h|`D31`-----`D00`|
 ||Command Response 64-95|
 Offset 01Ch|`D31`-----`D00`|
 ||Command Response 96-127|
-
 ***
 ####Present State Register (Offset 024h)
 
@@ -199,7 +198,6 @@ Offset 01Ch|`D31`-----`D00`|
 *`Command Inhibit (CMD)`*. If this bit is 0, it indicates the CMD line is not in use and the Host Controller can issue a SD Command using the CMD line.  
 '1' - Can not issue command;  
 '0' - Can issue command using only ***CMD*** line;  
-
 ***
 ####Host Control 1 Register (Offset 028h), [RW]
 
@@ -219,7 +217,25 @@ Card Det. Sig. Sel.| Card Det. Test Lev.| Extended Data Trans. Width|DMA Sel.|Hi
 '1' - 8-bit Bus Width;  
 '0' - Bus Width is Selected by **Data Transfer Width**;  
 
+*`DMA Select`*. One of supported DMA modes can be selected. The host driver shall check support of DMA modes by referring the *Capabilities* register. Use of selected DMA is determined by **DMA Enable** of the *Transfer Mode* register.
 
+00|SDMA is selected
+:---|:---|
+01|Reserved (New assignment is not allowed)
+10|32-bit Address ADMA2 is selected
+11|Reserved (will be modified by Version 4.00)
+
+*`High Speed Enable`* bit is optional. Before setting this bit, the Host Driver shall check the **High Speed Support** in the *Capabilities* register. If this bit is set to 0 (default), the Host Controller outputs ***CMD*** line and ***DAT*** lines at the falling edge of the SD Clock (up to 25MHz). If this bit is set to 1, the Host Controller outputs ***CMD*** line and ***DAT*** lines at the rising edge of the SD Clock (up to 50MHz).  
+'1' - High Speed Mode;  
+'0' - Normal Speed Mode;  
+
+*`Data Transfer Width`* bit selects the data width of the Host Controller. The Host Driver shall set it to match the data width of the SD card.
+'1' - 4-bit mode;  
+'0' - 1-bit mode;  
+
+*`LED Control`* bit is used to caution the user not to remove the card while the SD card is being accessed. If the software is going to issue multiple SD commands, this bit can be set during all these transactions. It is not necessary to change for each transaction.  
+'1' - LED on;  
+'0' - LED off;  
 ***
 ####Clock Control Register (Offset 02Ch)
 ***
