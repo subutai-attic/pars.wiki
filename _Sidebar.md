@@ -8,5 +8,6 @@ Pars Board
       * [Detailed register description](https://github.com/subutai-io/pars/wiki/Control-register-map#detailed-register-description)
       * [Conclusion regards to information usage](https://github.com/subutai-io/pars/wiki/Control-register-map#conclusion-regards-to-information-usage)
     * [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
-    * [AutoCMD23 feature functionality](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature)
+    * [AutoCMD23 feature](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature)
+      * [Description](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature#description)
     * [Reference list](https://github.com/subutai-io/pars/wiki/Reference-list)
