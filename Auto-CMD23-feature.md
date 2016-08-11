@@ -11,3 +11,4 @@ Figure2 shows feature work flow. Host driver sends only CMDxData, it can be CMD1
 `CMD25` - WRITE_MULTIPLE_BLOCK. Continuously writes blocks of data until a STOP_TRANSMISSION follows.  
 `CMDxData` - Commands with multiple block transfer. It can be or CMD18 or CMD25.
 ####Feature Implementation
+The controller recognises the feature usage from the **Auto CMD Enable** field in *[Transfer Mode]()* register. 
