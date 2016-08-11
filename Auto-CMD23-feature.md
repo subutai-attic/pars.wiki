@@ -16,3 +16,6 @@ The controller recognises the feature usage from the **Auto CMD Enable** field i
 
 ![alt text](https://cloud.githubusercontent.com/assets/10692937/17586061/3d325792-5fe1-11e6-8ed8-74cdca62cedc.png)
 
+**`ACMDE`** - AutoCMD23 Enable wait state;  
+**`ACMDC`** - AutoCMD23 Completion wait state;  
+**`ACMDS`** - Associated CMDxData command Send state;  
