@@ -16,7 +16,7 @@ The controller recognises the feature usage from the **Auto CMD Enable** field i
 In ACMDC state controller sends CMDxData command and goes to ACMDS state if response for previous command is 0x0900. Otherwise it generates **Auto CMD Error Interrupt** in *Normal Interrupt Status* register and goes back to state ACMDE.  
 ACMDS state waits CMDxData command interrupt clearing and changes state to ACMDE.
 
-![alt text](https://cloud.githubusercontent.com/assets/10692937/17586061/3d325792-5fe1-11e6-8ed8-74cdca62cedc.png)
+![alt text](https://cloud.githubusercontent.com/assets/10692937/17587613/393371ee-5feb-11e6-988a-ba9a8b4363ff.png)
 
 **`ACMDE`** - AutoCMD23 Enable wait state;  
 **`ACMDC`** - AutoCMD23 Completion wait state;  
