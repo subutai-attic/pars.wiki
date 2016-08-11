@@ -10,4 +10,6 @@ Pars Board
     * [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
     * [AutoCMD23 feature](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature)
       * [Description](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature#description)
+      * [The-feature-work-principles](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature#the-feature-work-principles)
+      * []()
     * [Reference list](https://github.com/subutai-io/pars/wiki/Reference-list)
