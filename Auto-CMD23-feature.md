@@ -6,5 +6,5 @@ Figure2 shows feature work flow. Host driver sends only CMDxData, it can be CMD1
 ![alt text](https://cloud.githubusercontent.com/assets/10692937/17580182/71e789e4-5fbe-11e6-8281-c51b7037fbcf.png)  
 `CMD23` - SET_BLOCK_COUNT. Specify block count for CMD18 and CMD25.  
 `CMD18` - READ_MULTIPLE_BLOCK. Continuously transfers data blocks from card to host until interrupted by a STOP_TRANSMISSION command.  
-`CMD25` - WRITE_MULTIPLE_BLOCK. Continuously writes blocks of data until a STOP_TRANSMISSION follows.
+`CMD25` - WRITE_MULTIPLE_BLOCK. Continuously writes blocks of data until a STOP_TRANSMISSION follows.  
 `CMDxData` - Commands with multiple block transfer. It can be or CMD18 or CMD25.
