@@ -9,7 +9,7 @@ Pars Board
         * [Argument2 reg](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-2-register-offset-000h-rw)
         * [Block Size reg](https://github.com/subutai-io/pars/wiki/Control-register-map#block-size-register-offset-004h)
         * [Block Count reg](https://github.com/subutai-io/pars/wiki/Control-register-map#block-count-register-offset-006h-rw)
-        * []()
+        * [Argument1](https://github.com/subutai-io/pars/wiki/Control-register-map#argument-1-register-offset-008h-rw)
         * []()
     * [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
     * [AutoCMD23 feature](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature)
