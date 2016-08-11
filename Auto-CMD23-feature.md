@@ -1,4 +1,10 @@
 Auto CMD23 is a feature that automatically issues a CMD23 before a CMD18 or CMD25 is sent. Objective of this function is to avoid performance deterioration during memory access by removing the interrupt service of CMD23. Offset 008h _Argument 1_ register is used for CMD18 or CMD25. Then offset 000h is assigned for _Argument 2_ register for CMD23. The Host Controller does not use Argument 2 register for counting data transfer length. SDMA is not intended to use Auto CMD23. ADMA and Non-ADMA transfer can use Auto CMD23.  
-Figure1 and Figure2 illustrate the difference between feature and non-feature work flow. S_AXI_WDATA channel in the figures displays the overall issue commands. Definitely the box illustrated in this channel includes writing all related registers like _Block Count_, _Block Size_, _Transfer Mode_, _Argument1_, before issuing the command.
+Figure1 and Figure2 illustrate the difference between feature and non-feature work flow. S_AXI_WDATA channel in the figures displays the overall issue commands. Definitely the box illustrated in this channel includes writing all related registers like _Block Count_, _Block Size_, _Transfer Mode_, _Argument1_, before issuing the command.  
+Figure1 shows non-feature work flow. Host driver sends CMD23 before multiple blocks data transaction (CMD18 or CMD25).  
+Figure2 shows feature work flow. Host driver sends only CMDxData, it can be CMD18 or CMD25. Host Controller sends CMD23 by itself and than after check the response sends initial CMDxData command. In that case the flow becomes less to one external interrupt generation and saves the time taken to clear it. 
 
-![alt text](https://cloud.githubusercontent.com/assets/10692937/17580182/71e789e4-5fbe-11e6-8281-c51b7037fbcf.png)
+![alt text](https://cloud.githubusercontent.com/assets/10692937/17580182/71e789e4-5fbe-11e6-8281-c51b7037fbcf.png)  
+`CMD23` - SET_BLOCK_COUNT. Specify block count for CMD18 and CMD25.  
+`CMD18` - READ_MULTIPLE_BLOCK. Continuously transfers data blocks from card to host until interrupted by a STOP_TRANSMISSION command.  
+`CMD25` - WRITE_MULTIPLE_BLOCK. Continuously writes blocks of data until a STOP_TRANSMISSION follows.
+`CMDxData` - Commands with multiple block transfer. It can be or CMD18 or CMD25.
