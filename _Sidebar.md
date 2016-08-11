@@ -6,7 +6,7 @@ Pars Board
       * [Summarise control register set](https://github.com/subutai-io/pars/wiki/Control-register-map#summarise-control-register-set-used-in-rtl-design)
       * [Configuration register type](https://github.com/subutai-io/pars/wiki/Control-register-map#configuration-register-types)
       * [Detailed register description](https://github.com/subutai-io/pars/wiki/Control-register-map#detailed-register-description)
-      * []()
+        * []()
     * [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
     * [AutoCMD23 feature](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature)
       * [Description](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature#description)
