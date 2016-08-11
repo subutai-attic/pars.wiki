@@ -11,5 +11,5 @@ Figure2 shows feature work flow. Host driver sends only CMDxData, it can be CMD1
 `CMD25` - WRITE_MULTIPLE_BLOCK. Continuously writes blocks of data until a STOP_TRANSMISSION follows.  
 `CMDxData` - Commands with multiple block transfer. It can be or CMD18 or CMD25.
 ####Feature Implementation
-The feature is implemented in S00_AXI module. It has a sate machine consists of three states(figure3).
+The feature is implemented in S00_AXI module. It has a sate machine consists of three states шт figure3.
 The controller recognises the feature usage from the **Auto CMD Enable** field in *[Transfer Mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)* register. So long as '10' value is written to the that field the feature state machine stay on ACMDE state.
