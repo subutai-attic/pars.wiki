@@ -12,7 +12,9 @@ Figure2 shows feature work flow. Host driver sends only CMDxData, it can be CMD1
 `CMDxData` - Commands with multiple block transfer. It can be or CMD18 or CMD25.
 ####Feature Implementation
 The feature is implemented in S00_AXI module. It has a sate machine consists of three states as shown in figure3.
-The controller recognises the feature usage from the **Auto CMD Enable** field in *[Transfer Mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)* register. So long as '10' value is written to the that field the feature state machine stay on ACMDE state.  
+The controller recognises the feature usage from the **Auto CMD Enable** field in *[Transfer Mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)* register. So long as '10' value is not written to the that field the feature state machine stay on ACMDE state.  
+In ACMDC state controller sends CMDxData command and goes to ACMDS state if response for previous command is 0x0900. Otherwise it generates *Auto CMD Error Interrupt* in **Normal Interrupt Status** register and goes back to state ACMDE.  
+ACMDS state waits CMDxData command interrupt clearing and changes state to ACMDE.
 
 ![alt text](https://cloud.githubusercontent.com/assets/10692937/17586061/3d325792-5fe1-11e6-8ed8-74cdca62cedc.png)
 
