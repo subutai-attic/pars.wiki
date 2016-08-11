@@ -1,5 +1,8 @@
 ###Summarise control register set used in RTL design.
-Table below doesn't list all the control registers that are specified in SD specification. It contains registers are used by controller. The controller hasn't registers related to the features that are not implemented in current version. For example: `Buffer Data Port`, `SDMA System Address` which are not used cause they related to previous controller version or such as `Maximum Current Capabilities` and `Shared Bus Control` which are related to features hasn't been implemented in current version. These registers are not considered here but they have reserved in RTL design for the future use.
+Table below doesn't list all the control registers that are specified in SD specification. It contains registers are used by controller. The controller hasn't registers related to the features that are not implemented in current version. For example: `Buffer Data Port`, `SDMA System Address` which are not used cause they related to previous controller version or such as `Maximum Current Capabilities` and `Shared Bus Control` which are related to features hasn't been implemented in current version. These registers are not considered here but they have reserved in RTL design for the future use.  
+
+>***Note***: The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specifications. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).  
+
 
 |Standard register name | offset| Width, [bits]|Register name in RTL design, [module\reg]|
 ---|---|---|---|
@@ -430,5 +433,3 @@ The following registers and bits are cleared by this bit:
 ***
 ####Host Controller Version Register (Offset 0FEh)
 ***
-###Conclusion regards to information usage.
-The page highlights a basic information concerning registers and their fields combined from different SD and eMMC standard specifications. Some descriptions have been reduced since there is no necessary to duplicate whole content of specifications. If you need some more specific and extended information you may found it in documents listed in [reference](https://github.com/subutai-io/pars/wiki/Reference-list).
