@@ -5,7 +5,7 @@ Figure1 and Figure2 illustrate the difference between feature and non-feature wo
 Figure1 shows non-feature work flow. Host driver sends CMD23 before multiple blocks data transaction (CMD18 or CMD25).  
 Figure2 shows feature work flow. Host driver sends only CMDxData, it can be CMD18 or CMD25. Host Controller sends CMD23 by itself and than after the response check passing, it sends initial CMDxData command. In that case the flow becomes less to one external interrupt and saves the time is taken to clear it. 
 
-![alt text](https://cloud.githubusercontent.com/assets/10692937/17580182/71e789e4-5fbe-11e6-8281-c51b7037fbcf.png)  
+![alt text](![screenshot from 2016-08-11 17 33 05](https://cloud.githubusercontent.com/assets/10692937/17587613/393371ee-5feb-11e6-988a-ba9a8b4363ff.png))  
 `CMD23` - SET_BLOCK_COUNT. Specify block count for CMD18 and CMD25.  
 `CMD18` - READ_MULTIPLE_BLOCK. Continuously transfers data blocks from card to host until interrupted by a STOP_TRANSMISSION command.  
 `CMD25` - WRITE_MULTIPLE_BLOCK. Continuously writes blocks of data until a STOP_TRANSMISSION follows.  
