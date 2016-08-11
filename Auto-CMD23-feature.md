@@ -11,7 +11,7 @@ Figure2 shows feature work flow. Host driver sends only CMDxData, it can be CMD1
 `CMD25` - WRITE_MULTIPLE_BLOCK. Continuously writes blocks of data until a STOP_TRANSMISSION follows.  
 `CMDxData` - Commands with multiple block transfer. It can be or CMD18 or CMD25.
 ####Feature Implementation
-The feature is implemented in S00_AXI module. It has a sate machine consists of three states шт figure3.
+The feature is implemented in S00_AXI module. It has a sate machine consists of three states as shown in figure3.
 The controller recognises the feature usage from the **Auto CMD Enable** field in *[Transfer Mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)* register. So long as '10' value is written to the that field the feature state machine stay on ACMDE state.  
 
 ![alt text](https://cloud.githubusercontent.com/assets/10692937/17586061/3d325792-5fe1-11e6-8ed8-74cdca62cedc.png)
@@ -19,3 +19,10 @@ The controller recognises the feature usage from the **Auto CMD Enable** field i
 **`ACMDE`** - AutoCMD23 Enable wait state;  
 **`ACMDC`** - AutoCMD23 Completion wait state;  
 **`ACMDS`** - Associated CMDxData command Send state;  
+
+Feature switches command arguments, command index and interrupt outputting signals:
+```python
+assign command_o = cmd_sel ? 14'h171a : slv_reg3 [29:16];  
+assign argument_o = arg_sel ? slv_reg0 : slv_reg2;  
+assign cmd_compl_int = cc_int_sel ? 1'b0 : cmd_int_st[`INT_CMD_CC];
+```
