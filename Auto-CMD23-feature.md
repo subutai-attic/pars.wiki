@@ -6,10 +6,10 @@ Figure1 shows non-feature work flow. Host driver sends CMD23 before multiple blo
 Figure2 shows feature work flow. Host driver sends only CMDxData, it can be CMD18 or CMD25. Host Controller sends CMD23 by itself and than after the response check passing, it sends initial CMDxData command. In that case the flow becomes less to one external interrupt and saves the time is taken to clear it. 
 
 ![alt text](https://cloud.githubusercontent.com/assets/10692937/17580182/71e789e4-5fbe-11e6-8281-c51b7037fbcf.png)  
-`CMD23` - SET_BLOCK_COUNT. Specify block count for CMD18 and CMD25.  
-`CMD18` - READ_MULTIPLE_BLOCK. Continuously transfers data blocks from card to host until interrupted by a STOP_TRANSMISSION command.  
-`CMD25` - WRITE_MULTIPLE_BLOCK. Continuously writes blocks of data until a STOP_TRANSMISSION follows.  
-`CMDxData` - Commands with multiple block transfer. It can be either CMD18 or CMD25.
+**`CMD23`** - SET_BLOCK_COUNT. Specify block count for CMD18 and CMD25.  
+**`CMD18`** - READ_MULTIPLE_BLOCK. Continuously transfers data blocks from card to host until interrupted by a STOP_TRANSMISSION command.  
+**`CMD25`** - WRITE_MULTIPLE_BLOCK. Continuously writes blocks of data until a STOP_TRANSMISSION follows.  
+**`CMDxData`** - Commands with multiple block transfer. It can be either CMD18 or CMD25.
 ####Feature Implementation
 The feature is implemented in S00_AXI module. It has a sate machine consists of three states as shown in figure3.
 The controller recognises the feature usage from the **Auto CMD Enable** field in *[Transfer Mode](https://github.com/subutai-io/pars/wiki/Control-register-map#transfer-mode-register-offset-00ch)* register. So long as '10' value is not written to the that field the feature state machine stay on ACMDE state.  
