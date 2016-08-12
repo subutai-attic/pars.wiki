@@ -29,7 +29,8 @@ the control of **Read Transfer Active**, **Write Transfer Active** and **DAT lin
 register. In case of read operation, several blocks may be read more than required. The Host Driver shall
 ignore out of range error if the read operation is for the last block of memory area.  
 ![alt text](https://cloud.githubusercontent.com/assets/10692937/17613874/671b7000-6083-11e6-829a-988e57a7fdac.png)
-Figure4
+Figure4  
+
 Figure 1-10 shows the definition of 32-bit Address Descriptor Table. One descriptor line consumes 64-bit
 (8-byte) memory space. Attribute is used to control descriptor. 3 action symbols are specified. "Nop"
 operation skips current descriptor line and fetches next one. "Tran" operation transfers data designated by
