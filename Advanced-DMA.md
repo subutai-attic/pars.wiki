@@ -13,7 +13,8 @@ Figure2 shows a typical ADMA2 descriptor program. The Host Driver describes the 
 There are 3 requirements to program the descriptor:
   * The minimum unit of address is 4 bytes.
   * The maximum data length of each descriptor line is less than 64KB.  
-  * Total Length = Length 1 + Length 2 + Length 3 + ... + Length n = multiple of Block Size  
+  * Total Length = Length 1 + Length 2 + Length 3 + ... + Length n = multiple of Block Size.  
+
 If total length of a descriptor were not multiple of block size, ADMA2 transfer might not be terminated. In this case, the transfer should be aborted by data timeout.  
 _Block Count_ register limits the maximum of 65535 blocks transfer. If ADMA2 operation is less than or
 equal 65535 blocks transfer, _Block Count_ register can be used. In this case, total length of Descriptor
