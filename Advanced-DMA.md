@@ -41,3 +41,7 @@ Length Field|Value of length
 ......|......
 FFFFh|65535 Bytes
 **Table 1: ADMA2 Length Field**
+###ADMA Implementation
+Figure4 shows state diagram of ADMA2. 4 states are defined; Fetch Descriptor state, Change Address state, Transfer Data state, and Stop ADMA state. Operation of each state is explained in Table2.  
+
+![](https://cloud.githubusercontent.com/assets/10692937/17614118/7435eec6-6085-11e6-8984-552a23d28351.png)
