@@ -32,7 +32,7 @@ Pars Board
         * [ADMA System Address reg](https://github.com/subutai-io/pars/wiki/Control-register-map#adma-system-address-register-offset-058h)
         * [Host Control version reg](https://github.com/subutai-io/pars/wiki/Control-register-map#host-controller-version-register-offset-0feh)
     * [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
-      * [Description]()
+      * [Description](https://github.com/subutai-io/pars/wiki/Advanced-DMA#description)
       * [ADMA work principles](https://github.com/subutai-io/pars/wiki/Advanced-DMA#adma-work-principles)
     * [AutoCMD23 feature](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature)
       * [Description](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature#description)
