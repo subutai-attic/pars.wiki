@@ -9,3 +9,18 @@ Figure1 shows block diagram of ADMA2. The Descriptor Table is created in system 
 ![alt text](https://cloud.githubusercontent.com/assets/10692937/17613340/dbb0f120-607d-11e6-9dba-dc2d82a8e432.png)  
 
 Figure2 shows a typical ADMA2 descriptor program. The Host Driver describes the Descriptor Table with each slice is placed somewhere in contiguous system memory. The Host Driver describes the Descriptor Table with set of address, length and attributes. Each sliced data is transferred in turns as programmed in descriptor.
+####Data Address and Data Length Requirements
+There are 3 requirements to program the descriptor:
+  * The minimum unit of address is 4 bytes.
+  * The maximum data length of each descriptor line is less than 64KB.  
+  * Total Length = Length 1 + Length 2 + Length 3 + ... + Length n = multiple of Block Size  
+If total length of a descriptor were not multiple of block size, ADMA2 transfer might not be terminated. In this case, the transfer should be aborted by data timeout.  
+_Block Count_ register limits the maximum of 65535 blocks transfer. If ADMA2 operation is less than or
+equal 65535 blocks transfer, _Block Count_ register can be used. In this case, total length of Descriptor
+Table shall be equivalent to multiply block size and block count. If ADMA2 operation is more than 65535
+blocks transfer, _Block Count_ Register shall be disabled by setting 0 to **Block Count Enable** in the
+_Transfer Mode_ Register. In this case, length of data transfer is not designated by block count but
+Descriptor Table. Therefore, the timing of detecting the last block on SD bus may be different and it affects
+the control of **Read Transfer Active**, **Write Transfer Active** and **DAT line Active** in the _Present State_
+register. In case of read operation, several blocks may be read more than required. The Host Driver shall
+ignore out of range error if the read operation is for the last block of memory area.
