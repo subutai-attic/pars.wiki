@@ -24,4 +24,5 @@ _Transfer Mode_ Register. In this case, length of data transfer is not designate
 Descriptor Table. Therefore, the timing of detecting the last block on SD bus may be different and it affects
 the control of **Read Transfer Active**, **Write Transfer Active** and **DAT line Active** in the _Present State_
 register. In case of read operation, several blocks may be read more than required. The Host Driver shall
-ignore out of range error if the read operation is for the last block of memory area.
+ignore out of range error if the read operation is for the last block of memory area.  
+![alt text](https://cloud.githubusercontent.com/assets/10692937/17613874/671b7000-6083-11e6-829a-988e57a7fdac.png)  
