@@ -6,4 +6,4 @@ There are two types of ADMA; ADMA1 and ADMA2. ADMA1 can support data transfer of
 
 Figure1 shows block diagram of ADMA2. The Descriptor Table is created in system memory by the Host Driver. 32-bit Address Descriptor Table is used for the system with 32-bit addressing. Each descriptor line (one executable unit) consists with address, length and attribute field. The attribute specifies operation of the descriptor line. ADMA2 includes SDMA, State Machine and Registers circuits. ADMA2 does not use 32-bit SDMA System Address Register (offset 0) but uses the 64-bit Advanced DMA System Address register (offset 058h) for descriptor pointer. Writing Command register triggers off ADMA2 transfer. ADMA2 fetches one descriptor line and execute it. This procedure is repeated until end of descriptor is found (End=1 in attribute).  
 
-![alt text](https://cloud.githubusercontent.com/assets/10692937/17613268/1b5d6ce6-607d-11e6-8c3b-78b49245109d.png)  
+![alt text](https://cloud.githubusercontent.com/assets/10692937/17613340/dbb0f120-607d-11e6-9dba-dc2d82a8e432.png)  
