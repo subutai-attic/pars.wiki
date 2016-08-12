@@ -52,7 +52,7 @@ Figure4 shows state diagram of ADMA2. 4 states are defined; Fetch Descriptor sta
 |ST_CADR(Change Address)|Link operation loads another Descriptor address to _ADMA System Address_ register. In other operations, _ADMA System Address_ register is incremented to point next descriptor line. If End=0, go to ST_TFR state. ADMA2 shall not be stopped at this state even if some errors occur.|
 |ST_TFR(Transfer Data)|Data transfer of one descriptor line is executed between system memory and SD card. If data transfer continues (End=0) go to ST_FDS state. If data transfer completes, go to ST_STOP state.|
 |ST_STOP(Stop DMA)|ADMA2 stays in this state in following cases: (1) After Power on reset or software reset. (2) All descriptor data transfers are completed. If a new ADMA2 operation is started by writing Command register, go to ST_FDS state.|
-**Table 1: ADMA States**
+**Table 2: ADMA States**
 
 ADMA2 does not support suspend / resume function but stop and continue are available. When the **Stop At Block Gap Request** in the _Block Gap Control_ register is set during the ADMA2 operation, the **Block Gap Event Interrupt** is generated when ADMA2 is stopped at block gap. The Host Controller shall stop ADMA2 read operation by using Read Wait or stopping SD Clock. While stopping ADMA2, any SD commands cannot be issued. (In case of Host Controller version 1.00, the **Stop At Block Gap Request** can be set only when the card supports the Read Wait).  
 
