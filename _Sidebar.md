@@ -34,7 +34,7 @@ Pars Board
     * [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
       * [Description](https://github.com/subutai-io/pars/wiki/Advanced-DMA#description)
       * [ADMA work principles](https://github.com/subutai-io/pars/wiki/Advanced-DMA#adma-work-principles)
-      * [ADMA Implementation](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
+      * [ADMA Implementation](https://github.com/subutai-io/pars/wiki/Advanced-DMA#adma-implementation)
     * [AutoCMD23 feature](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature)
       * [Description](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature#description)
       * [The-feature-work-principles](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature#the-feature-work-principles)
