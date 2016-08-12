@@ -29,14 +29,6 @@ the control of **Read Transfer Active**, **Write Transfer Active** and **DAT lin
 register. In case of read operation, several blocks may be read more than required. The Host Driver shall
 ignore out of range error if the read operation is for the last block of memory area.  
 ![alt text](https://cloud.githubusercontent.com/assets/10692937/17613874/671b7000-6083-11e6-829a-988e57a7fdac.png)
-Figure4  
+Figure 3  
 
-Figure 1-10 shows the definition of 32-bit Address Descriptor Table. One descriptor line consumes 64-bit
-(8-byte) memory space. Attribute is used to control descriptor. 3 action symbols are specified. "Nop"
-operation skips current descriptor line and fetches next one. "Tran" operation transfers data designated by
-address and length field. "Link" operation is used to connect separated two descriptors. The address field
-of link points to next Descriptor Table. The combination of Act2=0 and Act1=1 is reserved and defined the
-same operation as Nop. A future version of controller may use this field and redefine a new operation.
-32-bit address is stored in the lower 32-bit of 64-bit address registers. Address field shall be set on 32-bit
-boundary (Lower 2-bit is always set to 0) for 32-bit address descriptor table.
-Table 1-11 shows the definition of length field in the Descriptor Table.
+Figure3 shows the definition of 32-bit Address Descriptor Table. One descriptor line consumes 64-bit (8-byte) memory space. Attribute is used to control descriptor. 3 action symbols are specified. "Nop" operation skips current descriptor line and fetches next one. "Tran" operation transfers data designated by address and length field. "Link" operation is used to connect separated two descriptors. The address field of link points to next Descriptor Table. The combination of Act2=0 and Act1=1 is reserved and defined the same operation as Nop. A future version of controller may use this field and redefine a new operation. 32-bit address is stored in the lower 32-bit of 64-bit address registers. Address field shall be set on 32-bit boundary (Lower 2-bit is always set to 0) for 32-bit address descriptor table. Table 1-11 shows the definition of length field in the Descriptor Table.
