@@ -13,3 +13,4 @@ The controller can be separated to control and user plane. It has two AXI ports 
   1. Register map
   2. Advanced DMA
   3. Auto CMD23 feature
+  4. Reference list
