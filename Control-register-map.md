@@ -415,6 +415,11 @@ The following registers and bits are cleared by this bit:
 ***
 ####Normal Interrupt Status Register (Offset 030h)
 ***
+The _Normal Interrupt Status Enable_ affects reads of this register, but _Normal Interrupt Signal Enable_ does not affect these reads. An interrupt is generated when the Normal Interrupt Signal Enable is enabled and at least one of the status bits is set to 1. Writing 1 to a bit of RW1C attribute clears it; writing 0 keeps the bit unchanged. Writing 1 to a bit of ROC attribute keeps the bit unchanged. More than one status can be cleared with a single register write. The **Card Interrupt** is cleared when the card stops asserting the interrupt; that is, when the Card Driver services the interrupt condition.  
+
+`D15`|`D14`-`D13`|`D12`|`D11`|`D10`|`D09`|`D08`|`D07`|`D06`|`D05`|`D04`|`D03`|`D02`|`D01`|`D00`
+---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+Error Int., [ROC]|Rsvd|Re-Tuning Event, [ROC]|INT_C, [ROC]|INT_B, [ROC]|INT_A, [ROC]|Card Int., [ROC]|
 ####Error Interrupt Status Register (Offset 032h)
 ***
 ####Normal Interrupt Status Enable Register (Offset 034h)
