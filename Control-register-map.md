@@ -419,7 +419,7 @@ The _Normal Interrupt Status Enable_ affects reads of this register, but _Normal
 
 `D15`|`D14`-`D13`|`D12`|`D11`|`D10`|`D09`|`D08`|`D07`|`D06`|`D05`|`D04`|`D03`|`D02`|`D01`|`D00`
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-*Error Int., [ROC]*|*Rsvd|Re-Tuning Event, [ROC]*|*INT_C, [ROC]*|*INT_B, [ROC]*|*INT_A, [ROC]*|*Card Int., [ROC]|*|*Card Removal, [RW1C]*|*Card Insertion, [RW1C]*|*Buff Read Ready, [RW1C]*|*Buff Write Ready, [RW1C]*|*DMA Int., [RW1C]*|*Block Gap Event, [RW1C]*|*Transfer Complete, [RW1C]*|*Command Complete, [RW1C]*
+*Error Int., [ROC]*|*Rsvd|Re-Tuning Event, [ROC]*|*INT_C, [ROC]*|*INT_B, [ROC]*|*INT_A, [ROC]*|*Card Int., [ROC]*|*Card Removal, [RW1C]*|*Card Insertion, [RW1C]*|*Buff Read Ready, [RW1C]*|*Buff Write Ready, [RW1C]*|*DMA Int., [RW1C]*|*Block Gap Event, [RW1C]*|*Transfer Complete, [RW1C]*|*Command Complete, [RW1C]*
 
 ####Error Interrupt Status Register (Offset 032h)
 ***
