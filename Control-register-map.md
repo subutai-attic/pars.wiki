@@ -425,7 +425,7 @@ The _Normal Interrupt Status Enable_ affects reads of this register, but _Normal
 '1' - Error;  
 '0' - No Error;  
 
-*`Re-Tuning Event`*. This status is set if Re-Tuning Request in the Present State register changes from 0 to 1.  
+*`Re-Tuning Event`*. This status is set if Re-Tuning Request in the _Present State_ register changes from 0 to 1.  
 Host Controller requests Host Driver to perform re-tuning for next data transfer. Current data transfer (not large block count) can be completed without re-tuning.  
 '1' - Re-Tuning should be performed;  
 '0' - Re-Tuning is not required;  
@@ -441,6 +441,21 @@ Host Controller requests Host Driver to perform re-tuning for next data transfer
 *`INT_A`*. This status is set if INT_A is enabled and INT_A# pin is in low level. Writing this bit to 1 does not clear this bit. It is cleared by resetting the INT_A interrupt factor. Refer to the _Shared Bus Control_ register.  
 '1' - INT_B is detected;  
 '0' - No interrupt is detected;  
+
+*`Card Interrupt`*. Writing this bit to 1 does not clear this bit. It is cleared by resetting the memory card interrupt factor. In 1-bit mode, the Host Controller shall detect the Card Interrupt without SD Clock to support wakeup. In 4-bit mode, the card interrupt signal is sampled during the interrupt cycle, so there are some sample delays between the interrupt signal from the memory card and the interrupt to the Host System.  
+'1' - Generate Card Interrupt;  
+'0' - No Card Interrupt;  
+
+*`Card Removal`*. This status is set if the **Card Inserted** in the _Present State_ register changes from 1 to 0.  
+When the Host Driver writes this bit to 1 to clear this status, the status of the **Card Inserted** in the _Present State_ register should be confirmed. Because the card detect state may possibly be changed when the Host Driver clear this bit and interrupt event may not be generated.  
+'1' - Card removed;  
+'0' - Card state stable or Debouncing;  
+
+*`Card Insertion`*. This status is set if the **Card Inserted** in the _Present State_ register changes from 0 to 1.  
+When the Host Driver writes this bit to 1 to clear this status, the status of the **Card Inserted** in the _Present State_ register should be confirmed. Because the card detect state may possibly be changed when the Host Driver clear this bit and interrupt event may not be generated. 
+'1' - Card inserted;  
+'0' - Card state stable or Debouncing;  
+
 
 ####Error Interrupt Status Register (Offset 032h)
 ***
