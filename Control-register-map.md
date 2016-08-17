@@ -395,7 +395,6 @@ The following registers and bits are cleared by this bit:
 *DMA Interrupt*  
 *Block Gap Event*  
 *Transfer Complete*  
-
 '1' - Reset;  
 '0' - Work;  
 
@@ -404,12 +403,10 @@ The following registers and bits are cleared by this bit:
 *Command Inhibit (CMD)*  
 ***Normal Interrupt Status register***  
 *Command Complete*  
-
 '1' - Reset;  
 '0' - Work;  
 
 *`Software Reset For All`*. This reset affects the entire Host Controller except for the card detection circuit. Register bits of type ROC, RW, RW1C, RWAC are cleared to 0. During its initialization, the Host Driver shall set this bit to 1 to reset the Host Controller. The Host Controller shall reset this bit to 0 when _Capabilities_ registers are valid and the Host Driver can read them. Additional use of **Software Reset For All** may not affect the value of the _Capabilities_ registers. If this bit is set to 1, the host driver should issue reset command and reinitialize the memory card.  
-
 '1' - Reset;  
 '0' - Work;  
 ***
