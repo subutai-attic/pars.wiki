@@ -421,6 +421,27 @@ The _Normal Interrupt Status Enable_ affects reads of this register, but _Normal
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 *Error Int., [ROC]*|*Rsvd|Re-Tuning Event, [ROC]*|*INT_C, [ROC]*|*INT_B, [ROC]*|*INT_A, [ROC]*|*Card Int., [ROC]*|*Card Removal, [RW1C]*|*Card Insertion, [RW1C]*|*Buff Read Ready, [RW1C]*|*Buff Write Ready, [RW1C]*|*DMA Int., [RW1C]*|*Block Gap Event, [RW1C]*|*Transfer Complete, [RW1C]*|*Command Complete, [RW1C]*
 
+*`Error Interrupt`*. If any of the bits in the Error Interrupt Status register are set, then this bit is set. Therefore the Host Driver can efficiently test for an error by checking this bit first. This bit is read only.  
+'1' - Error;  
+'0' - No Error;  
+
+*`Re-Tuning Event`*. This status is set if Re-Tuning Request in the Present State register changes from 0 to 1.  
+Host Controller requests Host Driver to perform re-tuning for next data transfer. Current data transfer (not large block count) can be completed without re-tuning.  
+'1' - Re-Tuning should be performed;  
+'0' - Re-Tuning is not required;  
+
+*`INT_C`*. This status is set if INT_C is enabled and INT_C# pin is in low level. Writing this bit to 1 does not clear this bit. It is cleared by resetting the INT_C interrupt factor. Refer to the _Shared Bus Control_ register.  
+'1' - INT_C is detected;  
+'0' - No interrupt is detected;  
+
+*`INT_B`*. This status is set if INT_B is enabled and INT_B# pin is in low level. Writing this bit to 1 does not clear this bit. It is cleared by resetting the INT_B interrupt factor. Refer to the _Shared Bus Control_ register.  
+'1' - INT_B is detected;  
+'0' - No interrupt is detected;  
+
+*`INT_A`*. This status is set if INT_A is enabled and INT_A# pin is in low level. Writing this bit to 1 does not clear this bit. It is cleared by resetting the INT_A interrupt factor. Refer to the _Shared Bus Control_ register.  
+'1' - INT_B is detected;  
+'0' - No interrupt is detected;  
+
 ####Error Interrupt Status Register (Offset 032h)
 ***
 ####Normal Interrupt Status Enable Register (Offset 034h)
