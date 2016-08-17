@@ -458,6 +458,21 @@ While performing tuning procedure (**Execute Tuning** is set to 1), **Buffer Rea
 '1' - Ready to read buffer;  
 '0' - Not ready to read buffer;  
 
+*`Buffer Write Ready`*. This status is set if the **Buffer Write Enable** changes from 0 to 1. Refer to the **Buffer Write Enable** in the _Present State_ register.  
+'1' - Ready to write buffer;  
+'0' - Not ready to write buffer;  
+
+*`DMA Interrupt`*. This status is set if the Host Controller detects the Host **SDMA Buffer boundary** during transfer. Refer to the **Host SDMA Buffer Boundary** in the _Block Size_ register.  
+Other DMA interrupt factors may be added in the future. In case of ADMA, by setting Int field in the descriptor table, Host Controller generates this interrupt. Suppose that it is used for debugging. This interrupt shall not be generated after the **Transfer Complete**.  
+'1' - **DMA Interrupt** is generated;  
+'0' - No **DMA Interrupt**;  
+
+*`Block Gap Event`*. If the **Stop At Block Gap Request** in the _Block Gap Control_ register is set, this bit is set when both a read / write transaction is stopped at a block gap. If **Stop At Block Gap Request** is not set to 1, this bit is not set to 1.  
+'1' - Transaction stopped at block gap;  
+'0' - No **Block Gap Event**;  
+
+*`Transfer Complete`*. 
+
 ####Error Interrupt Status Register (Offset 032h)
 ***
 ####Normal Interrupt Status Enable Register (Offset 034h)
