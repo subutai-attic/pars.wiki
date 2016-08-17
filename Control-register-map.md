@@ -471,7 +471,18 @@ Other DMA interrupt factors may be added in the future. In case of ADMA, by sett
 '1' - Transaction stopped at block gap;  
 '0' - No **Block Gap Event**;  
 
-*`Transfer Complete`*. 
+*`Transfer Complete`*. This bit is set when a read / write transfer and a command with busy is completed. The table below shows that Transfer Complete has higher priority than Data Timeout Error. If both bits are set to 1, execution if a command can be considered to be completed.
+
+Transfer Complete|Data Timeout Error|Meaning of the status
+:---|:---|:---
+0|0|Interrupted by another factor
+0|1|Timeout occur during transfer
+1|Don't care|Command Execution complete
+
+'1' - Command execution is completed  
+'0' - Not complete  
+
+While performing tuning procedure (**Execute Tuning** is set to 1), **Transfer Complete** is not set to 1.
 
 ####Error Interrupt Status Register (Offset 032h)
 ***
