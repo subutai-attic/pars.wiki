@@ -452,10 +452,14 @@ When the Host Driver writes this bit to 1 to clear this status, the status of th
 '0' - Card state stable or Debouncing;  
 
 *`Card Insertion`*. This status is set if the **Card Inserted** in the _Present State_ register changes from 0 to 1.  
-When the Host Driver writes this bit to 1 to clear this status, the status of the **Card Inserted** in the _Present State_ register should be confirmed. Because the card detect state may possibly be changed when the Host Driver clear this bit and interrupt event may not be generated. 
+When the Host Driver writes this bit to 1 to clear this status, the status of the **Card Inserted** in the _Present State_ register should be confirmed. Because the card detect state may possibly be changed when the Host Driver clear this bit and interrupt event may not be generated.  
 '1' - Card inserted;  
 '0' - Card state stable or Debouncing;  
 
+*`Buffer Read Ready`*. This status is set if the **Buffer Read Enable** changes from 0 to 1. Refer to the **Buffer Read Enable** in the _Present State_ register.  
+While performing tuning procedure (**Execute Tuning** is set to 1), **Buffer Read Ready** is set to 1 for every CMD19 execution.  
+'1' - Ready to read buffer;  
+'0' - Not ready to read buffer;  
 
 ####Error Interrupt Status Register (Offset 032h)
 ***
