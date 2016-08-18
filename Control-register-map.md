@@ -867,7 +867,7 @@ Bits47-46|Re-Tuning Mode|Re-Tuning Method|Data Length|
 00b|Mode 1|Timer|4MB (Max.)|
 01b|Mode 2|Timer and Re-Tuning Request|4MB (Max.)|
 10b|Mode 3|Auto Re-Tuning (for transfer) Timer and Re-Tuning Request|Any|
-11b|Reserved
+11b|Reserved|Reserved|Reserved
 
 ***
 ###ADMA System Address Register (Offset 058h)
