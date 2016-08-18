@@ -748,8 +748,53 @@ status bits all share the same 1 bit interrupt line. Setting any of these bits t
 ---|---|---|---|---|---|---|---|---|---|---|---|---|
 *Vendor Specific Error Signal Ena*|*Rsvd*|*Tuning Error Signal Ena*|*ADMA Error Signal Ena*|*Auto CMD Error Signal Ena*|*Current Limit Error Signal Ena*|*Data End Bit Error Signal Ena*|*Data CRC Error Signal Ena*|*Data Timeout Error Signal Ena*|*Command Index Error Signal Ena*|*Command End Bit Error Signal Ena*|*Command CRC Error Signal Ena*|*Command Timeout Error Signal Ena*
 
+*`Vendor Specific Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
 
+*`Tuning Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
 
+*`ADMA Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Auto CMD Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Current Limit Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Data End Bit Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Data CRC Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Data Timeout Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Command Index Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Command End Bit Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Command CRC Error Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Command Timeout Error Signal Enable`*
+'1' - Enabled;  
+'0' - Masked;  
 ***
 ###Auto CMD Error Status Register (Offset 03Ch)
 ***
