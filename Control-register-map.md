@@ -891,6 +891,71 @@ Bh|1024 seconds
 Eh-Ch|Reserved
 Fh|Get information from other source
 
+*`Driver Type D Support`*. This bit indicates support of Driver Type D for 1.8 Signaling.  
+'1' - Driver Type D is Supported;  
+'0' - Driver Type D is Not Supported;  
+
+*`Driver Type C Support`*. This bit indicates support of Driver Type C for 1.8 Signaling.  
+'1' - Driver Type C is Supported;  
+'0' - Driver Type C is Not Supported;  
+
+*`Driver Type A Support`*. This bit indicates support of Driver Type A for 1.8 Signaling.  
+'1' - Driver Type C is Supported;  
+'0' - Driver Type C is Not Supported;   
+
+*`DDR50 Support`*.  
+'1' - DDR50 is Supported;  
+'0' - DDR50 is Not Supported;  
+
+*`SDR104 Support`*.  
+SDR104 requires tuning.  
+'1' - SDR104 is Supported;  
+'0' - SDR104 is Not Supported;  
+
+*`SDR50 Support`*.  
+If SDR104 is supported, this bit shall be set to 1. Bit 45 indicates whether SDR50 requires tuning or not.  
+'1' - SDR50 is Supported;  
+'0' - SDR50 is Not Supported;  
+
+*`Slot Type`*. This field indicates usage of a slot by a specific Host System. (A host controller register set is defined per slot.) Embedded Slot for One Device (01b) means that only one non-removable device is connected to a SD bus slot. Shared Bus Slot (10b) can be set if Host Controller supports _Shared Bus Control_ register.  
+
+The Standard Host Driver controls only a removable card or one embedded device connected to a SD bus slot. If a slot is configured for shared bus (10b), the Standard Host Driver does not control embedded devices connected to a shared bus. Shared bus slot is controlled by a specific host driver developed by a Host System.  
+
+00b|Removable Card Slot
+---|---|
+01b|Embedded Slot for One Device
+10b|Shared Bus Slot
+11b|Reserved
+
+*`Asynchronous Interrupt Support`*. Refer to SDIO Specification Version 3.00 about asynchronous interrupt.  
+'1' - Asynchronous Interrupt Supported;  
+'0' - Asynchronous Interrupt Not Supported;  
+
+*`64-bit System Bus Support`*. Setting 1 to this bit indicates that the Host Controller supports 64-bit address descriptor mode and is connected to 64-bit address system bus.
+
+*`Voltage Support 1.8V`*. Embedded system can use 1.8V power supply.  
+'1' - 1.8V Supported;  
+'0' - 1.8V Not Supported;  
+
+*`Voltage Support 3.0V`*.  
+'1' - 3.0V Supported;  
+'0' - 3.0V Not Supported;  
+
+*`Voltage Support 3.3V`*.  
+'1' - 3.3V Supported;  
+'0' - 3.3V Not Supported;  
+
+*`Suspend/Resume Support`*.  
+This bit indicates whether the Host Controller supports Suspend / Resume functionality. If this bit is 0, the Host Driver shall not issue either Suspend or Resume commands because the Suspend and Resume mechanism (Refer to _**Section 1.6**_ of _**SD Host Controller Simplified Specification Version 3.00**_) is not supported.  
+'1' - Supported;  
+'0' - Not Supported;  
+
+*`SDMA Support`*.  
+This bit indicates whether the Host Controller is capable of using SDMA to transfer data between system memory and the Host Controller directly.  
+'1' - SDMA Supported;  
+'0' - SDMA Not Supported;  
+
+
 
 ***
 ###ADMA System Address Register (Offset 058h)
