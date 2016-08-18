@@ -741,6 +741,15 @@ This register is used to select which interrupt status is indicated to the Host 
 
 ***
 ###Error Interrupt Signal Enable Register (Offset 03Ah)
+This register is used to select which interrupt status is notified to the Host System as the interrupt. These
+status bits all share the same 1 bit interrupt line. Setting any of these bits to 1 enables interrupt generation.  
+
+`D15`-----`D12`|`D11`|`D10`|`D09`|`D08`|`D07`|`D06`|`D05`|`D04`|`D03`|`D02`|`D01`|`D00`
+---|---|---|---|---|---|---|---|---|---|---|---|---|
+*Vendor Specific Error Signal Ena*|*Rsvd*|*Tuning Error Signal Ena*|*ADMA Error Signal Ena*|*Auto CMD Error Signal Ena*|*Current Limit Error Signal Ena*|*Data End Bit Error Signal Ena*|*Data CRC Error Signal Ena*|*Data Timeout Error Signal Ena*|*Command Index Error Signal Ena*|*Command End Bit Error Signal Ena*|*Command CRC Error Signal Ena*|*Command Timeout Error Signal Ena*
+
+
+
 ***
 ###Auto CMD Error Status Register (Offset 03Ch)
 ***
