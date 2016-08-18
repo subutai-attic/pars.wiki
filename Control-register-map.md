@@ -869,6 +869,9 @@ Bits47-46|Re-Tuning Mode|Re-Tuning Method|Data Length|
 10b|Mode 3|Auto Re-Tuning (for transfer) Timer and Re-Tuning Request|Any|
 11b|Reserved|Reserved|Reserved
 
+There are two re-tuning timings: **Re-Tuning Request** controlled by the Host Controller and expiration of a Re-Tuning Timer controlled by the Host Driver. By receiving either timing, the Host Driver executes the re-tuning procedure just before a next command issue. The maximum data length per read/write command is restricted so that re-tuning procedures can be inserted during data transfers.
+In order to get more detailed info about Re-Tuning modes see ***SD Host Controller Simplified Specification Version 3.00, Chapter 2.2.25***
+
 ***
 ###ADMA System Address Register (Offset 058h)
 ***
