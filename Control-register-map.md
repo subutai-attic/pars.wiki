@@ -625,7 +625,11 @@ Setting to 1 enables Interrupt Status.
 '1' - Enabled;  
 '0' - Masked;  
 ***
-###Error Interrupt Status Enable Register (Offset 036h)
+###Error Interrupt Status Enable Register (Offset 036h), [RW]
+
+`D15`-----`D12`|`D11`|`D10`|`D09`|`D08`|`D07`|`D06`|`D05`|`D04`|`D03`|`D02`|`D01`|`D00`
+---|---|---|---|---|---|---|---|---|---|---|---|---|
+*Vendor Specific Error Status Ena*|*Rsvd*|*Tuning Error Status Ena*|*ADMA Error Status Ena*|*Auto CMD Error Status Ena*|*Current Limit Error Status Ena*|*Data End Bit Error Status Ena*|*Data CRC Error Status Ena*|*Data Timeout Error Status Ena*|*Command Index Error Status Ena*|*Command End Bit Error Status Ena*|*Command CRC Error Status Ena*|*Command Timeout Error Status Ena*|
 
 ***
 ###Normal Interrupt Signal Enable Register (Offset 038h)
