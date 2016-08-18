@@ -25,7 +25,7 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Error Interrupt status](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-status-register-offset-032h)|0x32|16|sd_emmc_controller_S00_AXI\ slv_reg12|
 |[Normal Interrupt status enable](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-status-enable-register-offset-034h)|0x34|16|sd_emmc_controller_S00_AXI\ slv_reg13|
 |[Error Interrupt status enable](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-status-enable-register-offset-036h)|0x36|16|sd_emmc_controller_S00_AXI\ slv_reg13|
-|[Normal Interrupt signal enable](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-signal-enable-register-offset-038h)|0x38|16|sd_emmc_controller_S00_AXI\ slv_reg14|
+|[Normal Interrupt signal enable](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-signal-enable-register-offset-038h-rw)|0x38|16|sd_emmc_controller_S00_AXI\ slv_reg14|
 |[Error Interrupt signal enable](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-signal-enable-register-offset-03ah)|0x3a|16|sd_emmc_controller_S00_AXI\ slv_reg14|
 |[Auto CMD Error Status](https://github.com/subutai-io/pars/wiki/Control-register-map#auto-cmd-error-status-register-offset-03ch)|0x3c|16|sd_emmc_controller_S00_AXI\ ACMDErrorStatus|
 |[Capabilities](https://github.com/subutai-io/pars/wiki/Control-register-map#capabilities-register-offset-040h)|0x40|32|sd_emmc_controller_S00_AXI\ reg_data_out|
