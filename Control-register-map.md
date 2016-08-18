@@ -843,7 +843,7 @@ Auto CMD CRC Error|Auto Time out Error|Kinds of error
 ###Capabilities Register (Offset 040h), [HwInit]
 `D63`-----`D56`|`D55`-----`D48`|`D47`-`D46`|`D45`|`D44`|`D43`-----`D40`|`D39`|`D38`|`D37`|`D36`|`D35`|`D34`|`D33`|`D32`|
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-
+*Rsvd*|*Clock Multiplier*|*Re-Tuning Modes*|*Use Tuning for SDR50*|*Rsvd*|**|
 ***
 ###ADMA System Address Register (Offset 058h)
 ***
