@@ -497,6 +497,49 @@ Don't Care|1|Response not received within 64 SDCLK cycles.
 '0' - Not complete  
 ***
 ####Error Interrupt Status Register (Offset 032h)
+Signals defined in this register can be enabled by the _Error Interrupt Status Enable_ register, but not by the _Error Interrupt Signal Enable_ register. The interrupt is generated when the _Error Interrupt Signal Enable_ is enabled and at least one of the statuses is set to 1. Writing to 1 clears the bit and writing to 0 keeps the bit unchanged. More than one status can be cleared at the one register write.  
+
+`D15`-----`D12`|`D11`|`D10`|`D09`|`D08`|`D07`|`D06`|`D05`|`D04`|`D03`|`D02`|`D01`|`D00`
+---|---|---|---|---|---|---|---|---|---|---|---|---|
+*Vendor Specific Error Status, RW1C*|*Rsvd*|*Tuning Error*|*ADMA Error*|*Auto CMD Error*|*Current Limit Error*|*Data End Bit Error*|*Data CRC Error*|*Data Timeout Error*|*Command Index Error*|*Command End Bit Error*|*Command CRC Error*|*Command Timeout Error*
+
+*`Vendor Specific Error Status`*. Additional status bits can be defined in this register by the vendor.  
+
+*`Tuning Error`*. This bit is set when an unrecoverable error is detected in a tuning circuit except during tuning procedure (Occurrence of an error during tuning procedure is indicated by **Sampling Select**). By detecting Tuning Error, Host Driver needs to abort a command executing and perform tuning. To reset tuning circuit, Sampling Clock shall be set to 0 before executing tuning procedure. The Tuning Error is higher priority than the other error interrupts generated during data transfer. By detecting Tuning Error, the Host Driver should discard data transferred by a current read/write command and retry data transfer after the Host Controller retrieved from tuning circuit error.  
+'1' - Error;  
+'0' - No Error;
+
+*`ADMA Error`*. This bit is set when the Host Controller detects errors during ADMA based data transfer. The state of the ADMA at an error occurrence is saved in the _ADMA Error Status_ Register.  
+In addition, the Host Controller generates this Interrupt when it detects invalid descriptor data (Valid=0) at the ST_FDS state. **ADMA Error State** in the _ADMA Error Status_ indicates that an error occurs in ST_FDS state. The Host Driver may find that Valid bit is not set at the error descriptor.  
+'1' - Error;  
+'0' - No Error;  
+
+*`Auto CMD Error`*. Auto CMD12 and Auto CMD23 use this error status. This bit is set when detecting that one of the bits D00-D04 in _Auto CMD Error Status_ register has changed from 0 to 1. In case of Auto CMD12, this bit is set to 1, not only when the errors in Auto CMD12 occur but also when Auto CMD12 is not executed due to the previous command error.  
+'1' - Error;  
+'0' - No Error;  
+
+*`Current Limit Error`*. By setting the **SD Bus Power** bit in the _Power Control_ register, the Host Controller is requested to supply power for the SD Bus. If the Host Controller supports the Current Limit function, it can be protected from an illegal card by stopping power supply to the card in which case this bit indicates a failure status. Reading 1 means the Host Controller is not supplying power to SD card due to some failure. Reading 0 means that the Host Controller is supplying power and no error has occurred. The Host Controller may require some sampling time to detect the current limit. If the Host Controller does not support this function, this bit shall always be set to 0.  
+'1' - Power fail;  
+'0' - No Error;  
+
+*`Data End Bit Error`*. Occurs either when detecting 0 at the end bit position of read data which uses the _**DAT**_ line or at the end bit position of the CRC Status.  
+'1' - Error;  
+'0' - No Error  
+
+*`Data CRC Error`*. Occurs when detecting CRC error when transferring read data which uses the _**DAT**_ line or when detecting the Write CRC status having a value of other than "010".  
+'1' - Error;  
+'0' - No Error;  
+
+*`Data Timeout Error`*. This bit is set when detecting one of following timeout conditions.  
+  1. Busy timeout for R1b,R5b type
+  2. Busy timeout after Write CRC status
+  3. Write CRC Status timeout
+  4. Read Data timeout.
+
+'1' - Time out;  
+'0' - No Error;  
+
+
 ***
 ####Normal Interrupt Status Enable Register (Offset 034h)
 ***
