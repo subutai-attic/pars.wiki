@@ -539,6 +539,23 @@ In addition, the Host Controller generates this Interrupt when it detects invali
 '1' - Time out;  
 '0' - No Error;  
 
+*`Command Index Error`*. This bit is set if a Command Index error occurs in the command response.  
+'1' - Error;  
+'0' - No Error;  
+
+*`Command End Bit Error`*. This bit is set when detecting that the end bit of a command response is 0.  
+'1' - End Bit Error Generated;  
+'0' - No Error;  
+
+*`Command CRC Error`*. **Command CRC Error is generated** in two cases. If a response is returned and the **Command Timeout Error** is set to 0 (indicating no timeout), this bit is set to 1 when detecting a CRC error in the command response.  
+The Host Controller detects a _**CMD**_ line conflict by monitoring the **_CMD_** line when a command is issued. If the Host Controller drives the _**CMD**_ line to 1 level, but detects 0 level on the _**CMD**_ line at the next SD clock edge, then the Host Controller shall abort the command (Stop driving _**CMD**_ line) and set this bit to 1. The **Command Timeout Error** shall also be set to 1 to distinguish _**CMD**_ line conflict.  
+'1' - CRC Error Generated;  
+'0' - No Error;  
+
+*`Command Timeout Error`*. This bit is set only if no response is returned within 64 SD clock cycles from the end bit of the command. If the Host Controller detects a _**CMD**_ line conflict, in which case **Command CRC Error** shall also be set as shown in Table 2-25, this bit shall be set without waiting for 64 SD clock cycles because the command will be aborted by the Host Controller.  
+'1' - Timeout;  
+'0' - No Error;  
+
 
 ***
 ####Normal Interrupt Status Enable Register (Offset 034h)
