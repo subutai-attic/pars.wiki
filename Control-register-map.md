@@ -955,6 +955,51 @@ This bit indicates whether the Host Controller is capable of using SDMA to trans
 '1' - SDMA Supported;  
 '0' - SDMA Not Supported;  
 
+*`High Speed Support`*.  
+This bit indicates whether the Host Controller and the Host System support High Speed mode and they can supply SD Clock frequency from 25MHz to 50MHz.
+'1' - High Speed Supported;  
+'0' - High Speed Not Supported;  
+
+*`ADMA2 Support`*.  
+This bit indicates whether the Host Controller is capable of using ADMA2.  
+'1' - ADMA2 Supported;  
+'0' - ADMA2 Not Supported;  
+
+*`8-bit Support for Embedded Device`*.  
+This bit indicates whether the Host Controller is capable of using 8-bit bus width mode. This bit is not effective when **Slot Type** is set to 10b. In this case, refer to **Bus Width Preset** in the Shared Bus resister.  
+'1' - 8-bit Bus Width Supported;  
+'0' - 8-bit Bus Width Not Supported; 
+
+*`Max Block Length`*.  
+This value indicates the maximum block size that the Host Driver can read and write to the buffer in the Host Controller. The buffer shall transfer this block size without wait cycles. Three sizes can be defined as indicated
+below. It is noted that transfer block length shall be always 512 bytes for SD Memory Cards regardless this field.  
+
+00|512(byte)
+---|---|
+01|1024
+10|2048
+11|Reserved
+
+*`Base Clock Frequency For SD Clock`*. This value indicates the base (maximum) clock frequency for the SD Clock. Definition of this field depends on Host Controller Version.  
+**(1) 6-bit Base Clock Frequency**  
+This mode is supported by the Host Controller Version 1.00 and 2.00. Upper 2 bits are not effective and always 0. Unit values are 1MHz. The supported clock range is 10MHz to 63MHz.  
+
+11xx xxxxb|Not supported
+---|---|
+0011 1111b|63MHz
+.........|..........
+0000 0010b|2MHz
+0000 0001b|1MHz
+0000 0000b|Get information via another method
+
+
+
+
+
+
+
+
+
 
 
 ***
