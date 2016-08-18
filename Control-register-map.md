@@ -626,13 +626,62 @@ Setting to 1 enables Interrupt Status.
 '0' - Masked;  
 ***
 ###Error Interrupt Status Enable Register (Offset 036h), [RW]
+Setting to 1 enables Interrupt Status.  
 
 `D15`-----`D12`|`D11`|`D10`|`D09`|`D08`|`D07`|`D06`|`D05`|`D04`|`D03`|`D02`|`D01`|`D00`
 ---|---|---|---|---|---|---|---|---|---|---|---|---|
-*Vendor Specific Error Status Ena*|*Rsvd*|*Tuning Error Status Ena*|*ADMA Error Status Ena*|*Auto CMD Error Status Ena*|*Current Limit Error Status Ena*|*Data End Bit Error Status Ena*|*Data CRC Error Status Ena*|*Data Timeout Error Status Ena*|*Command Index Error Status Ena*|*Command End Bit Error Status Ena*|*Command CRC Error Status Ena*|*Command Timeout Error Status Ena*|
+*Vendor Specific Error Status Ena*|*Rsvd*|*Tuning Error Status Ena*|*ADMA Error Status Ena*|*Auto CMD Error Status Ena*|*Current Limit Error Status Ena*|*Data End Bit Error Status Ena*|*Data CRC Error Status Ena*|*Data Timeout Error Status Ena*|*Command Index Error Status Ena*|*Command End Bit Error Status Ena*|*Command CRC Error Status Ena*|*Command Timeout Error Status Ena*
 
+*`Vendor Specific Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Tuning Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`ADMA Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Auto CMD Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Current Limit Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Data End Bit Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Data CRC Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Data Timeout Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Command Index Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Command End Bit Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Command CRC Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Command Timeout Error Status Ena`*  
+'1' - Enabled;  
+'0' - Masked;  
 ***
 ###Normal Interrupt Signal Enable Register (Offset 038h)
+
 ***
 ###Error Interrupt Signal Enable Register (Offset 03Ah)
 ***
