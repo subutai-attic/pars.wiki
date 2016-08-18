@@ -851,6 +851,15 @@ This register provides the Host Driver with information specific to the Host Con
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 *Slot Type*|*Asynchronous Int Support*|*64-bit System Bus Support*|*Rsvd*|*Voltage Support 1.8V*|*Voltage Support 3.0V*|*Voltage Support 3.3V*|*Suspend/Resume Support*|*SDMA Support*|*High Speed Support*|*Rsvd*|*ADMA2 Support*|*8-bit Support for Embedded Device*|*Max Block Length*|*Base Clock Frequency For SD Clock*|*Timeout Clock Unit*|*Rsvd*|*Timeout Clock Frequency*|
 
+*`Clock Multiplier`*. This field indicates clock multiplier value of programmable clock generator.Refer to Clock Control register. Setting 00h means that Host Controller does not support programmable clock generator.  
+
+00h|Clock Multiplier is Not Supported
+---|---|
+01h|Clock Multiplier M = 2
+02h|Clock Multiplier M = 3
+...|............
+FFh|Clock Multiplier M = 256
+
 ***
 ###ADMA System Address Register (Offset 058h)
 ***
