@@ -992,6 +992,20 @@ This mode is supported by the Host Controller Version 1.00 and 2.00. Upper 2 bit
 0000 0001b|1MHz
 0000 0000b|Get information via another method
 
+**(2) 8-bit Base Clock Frequency**  
+This mode is supported by the Host Controller Version 3.00. Unit values are 1MHz. The supported clock range is 10MHz to 255MHz.  
+
+FFh|255MHz
+....|..........
+02h|2MHz
+01h|1MHz
+00h|Get information via another method
+
+If the real frequency is 16.5MHz, the lager value shall be set 0001 0001b (17MHz) because the Host Driver use this value to calculate the clock divider value (Refer to the **SDCLK Frequency Select** in the _Clock Control_ register.) and it shall not exceed upper limit of the SD Clock frequency. If these bits are all 0, the Host System has to get information via another method.  
+
+*`Timeout Clock Unit`*. This bit shows the unit of base clock frequency used to detect **Data Timeout Error**.  
+'0' - KHz;  
+'1' - MHz;  
 
 
 
