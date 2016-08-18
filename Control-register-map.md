@@ -841,9 +841,16 @@ Auto CMD CRC Error|Auto Time out Error|Kinds of error
 
 ***
 ###Capabilities Register (Offset 040h), [HwInit]
+This register provides the Host Driver with information specific to the Host Controller implementation. The Host Controller may implement these values as fixed or loaded from flash memory during power on initialization. Refer to **Software Reset For All** in the _Software Reset_ register for loading from flash memory and completion timing control.
+
 `D63`-----`D56`|`D55`-----`D48`|`D47`-`D46`|`D45`|`D44`|`D43`-----`D40`|`D39`|`D38`|`D37`|`D36`|`D35`|`D34`|`D33`|`D32`|
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 *Rsvd*|*Clock Multiplier*|*Re-Tuning Modes*|*Use Tuning for SDR50*|*Rsvd*|*Timer Count for Re-Tuning*|*Rsvd*|*Driver Type D Support*|*Driver Type C Support*|*Driver Type A Support*|*Rsvd*|*DDR50 Support*|*SDR104 Support*|*SDR50 Support*|
+
+`31`-`30`|`D29`|`D28`|`D27`|`26`|`25`|`24`|`23`|`22`|`21`|`20`|`19`|`18`|`17`-`16`|`15`-----`08`|`07`|`06`|`05`-----`00`
+---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+
 ***
 ###ADMA System Address Register (Offset 058h)
 ***
