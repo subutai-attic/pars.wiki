@@ -847,9 +847,9 @@ This register provides the Host Driver with information specific to the Host Con
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 *Rsvd*|*Clock Multiplier*|*Re-Tuning Modes*|*Use Tuning for SDR50*|*Rsvd*|*Timer Count for Re-Tuning*|*Rsvd*|*Driver Type D Support*|*Driver Type C Support*|*Driver Type A Support*|*Rsvd*|*DDR50 Support*|*SDR104 Support*|*SDR50 Support*|
 
-`31`-`30`|`D29`|`D28`|`D27`|`26`|`25`|`24`|`23`|`22`|`21`|`20`|`19`|`18`|`17`-`16`|`15`-----`08`|`07`|`06`|`05`-----`00`
+`D31`-`D30`|`D29`|`D28`|`D27`|`D26`|`D25`|`D24`|`D23`|`D22`|`D21`|`D20`|`D19`|`D18`|`D17`-`D16`|`D15`-----`D08`|`D07`|`D06`|`D05`-----`D00`
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-
+*Slot Type*|*Asynchronous Int Support*|*64-bit System Bus Support*|*Rsvd*|*Voltage Support 1.8V*|*Voltage Support 3.0V*|*Voltage Support 3.3V*|*Suspend/Resume Support*|*SDMA Support*|*High Speed Support*|*Rsvd*|*ADMA2 Support*|*8-bit Support for Embedded Device*|*Max Block Length*|*Base Clock Frequency For SD Clock*|*Timeout Clock Unit*|*Rsvd*|*Timeout Clock Frequency*|
 
 ***
 ###ADMA System Address Register (Offset 058h)
