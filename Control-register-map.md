@@ -680,13 +680,64 @@ Setting to 1 enables Interrupt Status.
 '1' - Enabled;  
 '0' - Masked;  
 ***
-###Normal Interrupt Signal Enable Register (Offset 038h)
+###Normal Interrupt Signal Enable Register (Offset 038h), [RW]
 This register is used to select which interrupt status is indicated to the Host System as the interrupt. These status bits all share the same1 bit interrupt line. Setting any of these bits to 1 enables interrupt generation.  
 
 `D15`|`D14`-`D13`|`D12`|`D11`|`D10`|`D09`|`D08`|`D07`|`D06`|`D05`|`D04`|`D03`|`D02`|`D01`|`D00`
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 *Fixed to 0, [RO]*|*Rsvd*|*Re-Tuning Event Signal Ena*|*INT_C Signal Ena*|*INT_B Signal Ena*|*INT_A Signal Ena*|*Card Int. Signal Ena*|*Card Removal Signal Ena*|*Card Insertion Signal Ena*|*Buff Read Ready Signal Ena*|*Buff Write Ready Signal Ena*|*DMA Int Signal Ena*|*Block Gap Event Signal Ena*|*Trans. Complete Signal Ena*|*Command Complete Signal Ena*
 
+*`Re-Tuning Event Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`INT_C Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`INT_B Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`INT_A Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Card Interrupt Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Card Removal Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Card Insertion Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Buffer Read Ready Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Buffer Write Ready Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`DMA Interrupt Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Block Gap Event Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Transfer Complete Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Command Complete Signal Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
 
 ***
 ###Error Interrupt Signal Enable Register (Offset 03Ah)
