@@ -792,7 +792,7 @@ status bits all share the same 1 bit interrupt line. Setting any of these bits t
 '1' - Enabled;  
 '0' - Masked;  
 
-*`Command Timeout Error Signal Enable`*
+*`Command Timeout Error Signal Enable`*  
 '1' - Enabled;  
 '0' - Masked;  
 ***
