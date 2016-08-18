@@ -556,9 +556,74 @@ The Host Controller detects a _**CMD**_ line conflict by monitoring the **_CMD_*
 '1' - Timeout;  
 '0' - No Error;  
 
+The relation between Command CRC Error and Command Timeout Error is shown in table:
+
+Command CRC Error|Command Timeout Error|Kinds of error
+---|---|---|
+0|0|No error
+0|1|Response Timeout Error
+1|0|Response CRC Error
+1|1|CMD line conflict
 
 ***
-####Normal Interrupt Status Enable Register (Offset 034h)
+####Normal Interrupt Status Enable Register (Offset 034h), [RW]
+Setting to 1 enables Interrupt Status.  
+
+`D15`|`D14`-`D13`|`D12`|`D11`|`D10`|`D09`|`D08`|`D07`|`D06`|`D05`|`D04`|`D03`|`D02`|`D01`|`D00`
+---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+*Fixed to 0, [RO]*|*Rsvd*|*Re-Tuning Event Status Ena*|*INT_C Status Ena*|*INT_B Status Ena*|*INT_A Status Ena*|*Card Int. Status Ena*|*Card Removal Status Ena*|*Card Insertion Status Ena*|*Buff Read Ready Status Ena*|*Buff Write Ready Status Ena*|*DMA Int Status Ena*|*Block Gap Event Status Ena*|*Trans. Complete Status Ena*|*Command Complete Status Ena*|
+
+*`Re-Tuning Event Status Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`INT_C Status Enable`*. If this bit is set to 0, the Host Controller shall clear the interrupt request to the System. The Host Driver may clear this bit before servicing the **INT_C** and may set this bit again after all interrupt requests to **INT_C** pin are cleared to prevent inadvertent interrupts.  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`INT_B Status Enable`*. If this bit is set to 0, the Host Controller shall clear the interrupt request to the System. The Host Driver may clear this bit before servicing the **INT_B** and may set this bit again after all interrupt requests to **INT_B** pin are cleared to prevent inadvertent interrupts.  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`INT_A Status Enable`*. If this bit is set to 0, the Host Controller shall clear the interrupt request to the System. The Host Driver may clear this bit before servicing the **INT_A** and may set this bit again after all interrupt requests to INT_A pin are cleared to prevent inadvertent interrupts.  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Card Interrupt Status Enable`*. If this bit is set to 0, the Host Controller shall clear interrupt request to the System. The **Card Interrupt** detection is stopped when this bit is cleared and restarted when this bit is set to 1. The Host Driver may clear the **Card Interrupt Status Enable** before servicing the **Card Interrupt** and may set this bit again after all interrupt requests from the card are cleared to prevent inadvertent interrupts.  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Card Removal Status Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Card Insertion Status Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Buffer Read Ready Status Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Buffer Write Ready Status Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`DMA Interrupt Status Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Block Gap Event Status Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Transfer Complete Status Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
+
+*`Command Complete Status Enable`*  
+'1' - Enabled;  
+'0' - Masked;  
 ***
 ####Error Interrupt Status Enable Register (Offset 036h)
 ***
