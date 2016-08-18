@@ -872,6 +872,26 @@ Bits47-46|Re-Tuning Mode|Re-Tuning Method|Data Length|
 There are two re-tuning timings: **Re-Tuning Request** controlled by the Host Controller and expiration of a Re-Tuning Timer controlled by the Host Driver. By receiving either timing, the Host Driver executes the re-tuning procedure just before a next command issue. The maximum data length per read/write command is restricted so that re-tuning procedures can be inserted during data transfers.
 In order to get more detailed info about Re-Tuning modes see ***SD Host Controller Simplified Specification Version 3.00, Chapter 2.2.25***
 
+*`Use Tuning for SDR50`*. If this bit is set to 1, this Host Controller requires tuning to operate SDR50. (Tuning is always required to operate SDR104.)
+'1' - SDR50 requires tuning;  
+'0' - SDR50 does not require tuning;  
+
+*`Timer Count for Re-Tuning`*. This field indicates an initial value of the Re-Tuning Timer for Re-Tuning Mode 1 to 3. Setting to 0 disables Re-Tuning Timer.  
+
+0h|Re-Tuning Timer disabled
+---|---|
+1h|1 seconds
+2h|2 seconds
+3h|4 seconds
+4h|8 seconds
+...|..........
+n|2^(n-1) seconds
+...|..........
+Bh|1024 seconds
+Eh-Ch|Reserved
+Fh|Get information from other source
+
+
 ***
 ###ADMA System Address Register (Offset 058h)
 ***
