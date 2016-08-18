@@ -740,7 +740,7 @@ This register is used to select which interrupt status is indicated to the Host 
 '0' - Masked;  
 
 ***
-###Error Interrupt Signal Enable Register (Offset 03Ah)
+###Error Interrupt Signal Enable Register (Offset 03Ah), [RW]
 This register is used to select which interrupt status is notified to the Host System as the interrupt. These
 status bits all share the same 1 bit interrupt line. Setting any of these bits to 1 enables interrupt generation.  
 
