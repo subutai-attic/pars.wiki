@@ -23,7 +23,7 @@ Pars Board
         * [Software reset reg](https://github.com/subutai-io/pars/wiki/Control-register-map#software-reset-register-offset-02fh)
         * [Normal Interrupt status reg](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-status-register-offset-030h)
         * [Error Interrupt status reg](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-status-register-offset-032h)
-        * [Normal Interrupt status enable reg](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-status-enable-register-offset-034h)
+        * [Normal Interrupt status enable reg](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-status-enable-register-offset-034h-rw)
         * [Error Interrupt status enable reg](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-status-enable-register-offset-036h)
         * [Normal Interrupt signal enable reg](https://github.com/subutai-io/pars/wiki/Control-register-map#normal-interrupt-signal-enable-register-offset-038h)
         * [Error Interrupt signal enable reg](https://github.com/subutai-io/pars/wiki/Control-register-map#error-interrupt-signal-enable-register-offset-03ah)
