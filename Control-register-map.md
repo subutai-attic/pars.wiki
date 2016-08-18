@@ -797,6 +797,7 @@ status bits all share the same 1 bit interrupt line. Setting any of these bits t
 '0' - Masked;  
 ***
 ###Auto CMD Error Status Register (Offset 03Ch)
+This register is used to indicate CMD12 response error of Auto CMD12 and CMD23 response error of Auto CMD23. The Host driver can determine what kind of Auto CMD12 / CMD23 errors occur by this register. Auto CMD23 errors are indicated in bit 04-01.This register is valid only when the **Auto CMD Error** is set.
 ***
 ###Capabilities Register (Offset 040h)
 ***
