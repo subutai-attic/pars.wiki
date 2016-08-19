@@ -30,7 +30,7 @@ Table below doesn't list all the control registers that are specified in SD spec
 |[Auto CMD Error Status](https://github.com/subutai-io/pars/wiki/Control-register-map#auto-cmd-error-status-register-offset-03ch-roc)|0x3c|16|sd_emmc_controller_S00_AXI\ ACMDErrorStatus|
 |[Capabilities](https://github.com/subutai-io/pars/wiki/Control-register-map#capabilities-register-offset-040h)|0x40|32|sd_emmc_controller_S00_AXI\ reg_data_out|
 |[ADMA System Address](https://github.com/subutai-io/pars/wiki/Control-register-map#adma-system-address-register-offset-058h-rw)|0x58|32|sd_emmc_controller_S00_AXI\ slv_reg22|
-|[Host Control version](https://github.com/subutai-io/pars/wiki/Control-register-map#host-controller-version-register-offset-0feh)|0xfe|16|sd_emmc_controller_S00_AXI\ reg_data_out|
+|[Host Control version](https://github.com/subutai-io/pars/wiki/Control-register-map#host-controller-version-register-offset-0feh-hwinit)|0xfe|16|sd_emmc_controller_S00_AXI\ reg_data_out|
 
 ##Configuration register types
 Configuration register fields are assigned one of the attributes described below:
