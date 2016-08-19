@@ -1022,7 +1022,7 @@ This register holds byte address of executing command of the Descriptor table. 3
 
 32-bit Address ADMA  
 
-|Register|Value|32-bit System Address|
+|Register Value|32-bit System Address|
 |:---:|:---:|
 |xxxxxxxx 00000000h|00000000h|
 |xxxxxxxx 00000004h|00000004h|
@@ -1034,6 +1034,7 @@ This register holds byte address of executing command of the Descriptor table. 3
 64-bit Address ADMA  
 
 |Register Value|64-bit System Address|
+|:---:|:---:|
 |00000000 00000000h|00000000 00000000h|
 |00000000 00000004h|00000000 00000004h|
 |00000000 00000008h|00000000 00000008h|
