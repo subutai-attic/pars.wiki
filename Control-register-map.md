@@ -1007,9 +1007,13 @@ If the real frequency is 16.5MHz, the lager value shall be set 0001 0001b (17MHz
 '0' - KHz;  
 '1' - MHz;  
 
+*`Timeout Clock Frequency`*. This bit shows the base clock frequency used to detect **Data Timeout Error**. The **Timeout Clock Unit** defines the unit of this field's value.  
+**Timeout Clock Unit** =0 [KHz] unit: 1KHz to 63KHz  
+**Timeout Clock Unit** =1 [MHz] unit: 1MHz to 63MHz  
 
-
-
+Not 0|1KHz to 63KHz or 1MHz to 63MHz  
+:---:|:---:|
+00 0000b|Get information via another method
 
 
 
