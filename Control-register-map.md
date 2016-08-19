@@ -1021,6 +1021,7 @@ This register contains the physical Descriptor address used for ADMA data transf
 This register holds byte address of executing command of the Descriptor table. 32-bit Address Descriptor uses lower 32-bit of this register. At the start of ADMA, the Host Driver shall set start address of the Descriptor table. The ADMA increments this register address, which points to next line, when every fetching a Descriptor line. When the ADMA Error Interrupt is generated, this register shall hold valid Descriptor address depending on the ADMA state. The Host Driver shall program Descriptor Table on 32-bit boundary and set 32-bit boundary address to this register. ADMA2 ignores lower 2-bit of this register and assumes it to be 00b.  
 
 32-bit Address ADMA  
+
 |Register|Value|32-bit System Address|
 |:---:|:---:|
 |xxxxxxxx 00000000h|00000000h|
@@ -1030,7 +1031,8 @@ This register holds byte address of executing command of the Descriptor table. 3
 |......|......|
 |xxxxxxxx FFFFFFFCh|FFFFFFFCh|
 
-64-bit Address ADMA
+64-bit Address ADMA  
+
 |Register Value|64-bit System Address|
 |00000000 00000000h|00000000 00000000h|
 |00000000 00000004h|00000000 00000004h|
