@@ -1054,7 +1054,7 @@ This register holds byte address of executing command of the Descriptor table. 3
 *`Specification Version Number`*. This status indicates the Host Controller Spec. Version. The upper and lower 4-bits indicate the version. 
 
 |00h|SD Host Specification Version 1.00|
-|---|:---|
+|:---:|:---|
 |01h|SD Host Specification Version 2.00. Including the feature of the ADMA and Test Register|
 |02h|SD Host Specification Version 3.00|
 |others|Reserved|
