@@ -1015,7 +1015,7 @@ Not 0|1KHz to 63KHz or 1MHz to 63MHz
 :---:|:---:|
 00 0000b|Get information via another method
 ***
-###ADMA System Address Register (Offset 058h)
+###ADMA System Address Register (Offset 058h), [RW]
 This register contains the physical Descriptor address used for ADMA data transfer.  
 
 This register holds byte address of executing command of the Descriptor table. 32-bit Address Descriptor uses lower 32-bit of this register. At the start of ADMA, the Host Driver shall set start address of the Descriptor table. The ADMA increments this register address, which points to next line, when every fetching a Descriptor line. When the ADMA Error Interrupt is generated, this register shall hold valid Descriptor address depending on the ADMA state. The Host Driver shall program Descriptor Table on 32-bit boundary and set 32-bit boundary address to this register. ADMA2 ignores lower 2-bit of this register and assumes it to be 00b.  
