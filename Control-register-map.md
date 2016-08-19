@@ -1042,7 +1042,6 @@ This register holds byte address of executing command of the Descriptor table. 3
 |......|......|
 |FFFFFFFF FFFFFFFCh|FFFFFFFF FFFFFFFCh
 
-
 ***
 ###Host Controller Version Register (Offset 0FEh)
 ***
