@@ -30,7 +30,7 @@ Pars Board
         * [Auto CMD Error Status reg](https://github.com/subutai-io/pars/wiki/Control-register-map#auto-cmd-error-status-register-offset-03ch-roc)
         * [Capabilities reg](https://github.com/subutai-io/pars/wiki/Control-register-map#capabilities-register-offset-040h)
         * [ADMA System Address reg](https://github.com/subutai-io/pars/wiki/Control-register-map#adma-system-address-register-offset-058h-rw)
-        * [Host Control version reg](https://github.com/subutai-io/pars/wiki/Control-register-map#host-controller-version-register-offset-0feh)
+        * [Host Control version reg](https://github.com/subutai-io/pars/wiki/Control-register-map#host-controller-version-register-offset-0feh-hwinit)
     * [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
       * [Description](https://github.com/subutai-io/pars/wiki/Advanced-DMA#description)
       * [ADMA work principles](https://github.com/subutai-io/pars/wiki/Advanced-DMA#adma-work-principles)
