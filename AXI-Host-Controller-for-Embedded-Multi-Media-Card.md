@@ -7,6 +7,8 @@ The controller can be separated to control and user plane. It has two AXI ports 
 
 ![img_1](https://cloud.githubusercontent.com/assets/10692937/17367926/d20e1862-59b3-11e6-9ad5-a097cf89128a.png)
 
+###Features
+
 ###Content:
   1. [Control register map](https://github.com/subutai-io/pars/wiki/Control-register-map)
   2. [Advanced DMA](https://github.com/subutai-io/pars/wiki/Advanced-DMA)
