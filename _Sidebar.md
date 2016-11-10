@@ -1,7 +1,7 @@
 Pars Board
   1. Pars board design
   2. Element layouts
-  3. [AXI Host Controller for eMMC](https://github.com/subutai-io/pars/wiki)
+  3. [AXI Host Controller for eMMC](https://github.com/subutai-io/pars/wiki/AXI-Host-Controller-for-Embedded-Multi-Media-Card)
     * [Control register map](https://github.com/subutai-io/pars/wiki/Control-register-map)
       * [Summarise control register set](https://github.com/subutai-io/pars/wiki/Control-register-map#summarise-control-register-set-used-in-rtl-design)
       * [Configuration register type](https://github.com/subutai-io/pars/wiki/Control-register-map#configuration-register-types)
