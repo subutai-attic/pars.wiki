@@ -40,3 +40,4 @@ Pars Board
       * [The-feature-work-principles](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature#the-feature-work-principles)
       * [Feature implementation](https://github.com/subutai-io/pars/wiki/Auto-CMD23-feature#feature-implementation)
     * [Reference list](https://github.com/subutai-io/pars/wiki/Reference-list)
+    * [Performance tests](https://github.com/subutai-io/pars/wiki/Performance)
