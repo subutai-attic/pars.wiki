@@ -6,3 +6,6 @@ In order to increase the RAID 0 speed, we decided to use hardware raid system. W
   2. Needed to organize the driver extended CID reading from eMMC cards through data line, due to memory size increase needed to implement some logics where CID will be recalculated
   3. Hw RAID 0 will be constructed inside the eMMC HC, in order to not much increase usage of logic elements
   4. Needed to implement some logics where will be updated super blocks 
+
+### Content:
+* State Machine
