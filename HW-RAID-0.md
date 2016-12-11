@@ -11,6 +11,6 @@ In order to increase the RAID 0 speed, we decided to use hardware raid system. W
 * State Machine
 
 ### Tasks:
--[] Command line response analyse (error giving card identification mostly)
--[] Control block (reading block descriptor, addresses for DMA's)
--[] Super block Updates
+- [] Command line response analyse (error giving card identification mostly)
+- [] Control block (reading block descriptor, addresses for DMA's)
+- [] Super block Updates
